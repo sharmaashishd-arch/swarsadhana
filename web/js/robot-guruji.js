@@ -49,7 +49,7 @@ class SampleSwarSynth {
             this.player = new WebAudioFontPlayer();
             this.player.afterTime = 0.15;
             // Load Accordion preset (GM program 21) - rich harmonium-like sound
-            if (typeof _tone_0210_FluidR3_GM_sf2_file !== 'undefined') {
+            if (!this.engine.practiceVoices?.preset && typeof _tone_0210_FluidR3_GM_sf2_file !== 'undefined') {
                 this.preset = _tone_0210_FluidR3_GM_sf2_file;
                 this.player.adjustPreset(this.ctx, this.preset);
             }
@@ -90,9 +90,11 @@ class SampleSwarSynth {
 
         this._cancelActiveNote(now);
         
-        if (this.player && this.preset) {
+        const voice = this.engine.practiceVoices;
+        const preset = voice?.preset ?? this.preset;
+        if (this.player && preset) {
             const envelope = this.player.queueWaveTable(
-                this.ctx, dest, this.preset, now, midiNote, duration, this.volume
+                this.ctx, dest, preset, now, midiNote, duration, this.volume * (voice?.current?.gain ?? 1)
             );
             this._activeEnvelope = envelope;
             return {
@@ -968,7 +970,7 @@ class RobotGurujiUI {
     }
     
     async startDemo() {
-        if (!this.selectedExercise) return;
+        if (!this.selectedExercise || this.tutorSession.audioEngine.practiceVoices?.busy) return;
         this.renderSessionView('demo');
         await this.tutorSession.startDemo();
     }

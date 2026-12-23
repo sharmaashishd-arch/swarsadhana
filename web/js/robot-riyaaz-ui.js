@@ -40,6 +40,23 @@ class RobotRiyaazUI {
         this.tanpura = window.realisticTanpura;
         this.tabla = window.realisticTabla;
         this.swarSynth = window.realisticSwarSynth;
+        await this.audioEngine.init();
+        try {
+            const voices = new PracticeInstruments(this.audioEngine.ctx);
+            await voices.init();
+            this.practiceVoices = this.audioEngine.practiceVoices = voices;
+            const instrument = document.getElementById('practice-instrument');
+            const status = document.getElementById('practice-instrument-status');
+            if (instrument) this.practiceVoices.bind(instrument, {
+                canChange: () => this.canChangeInstrument(),
+                onStatus: message => {
+                    status.textContent = message;
+                    status.hidden = !message;
+                },
+            });
+        } catch (error) {
+            console.warn('Practice instruments unavailable', error);
+        }
         
         // Sync saptak from global setting
         if (typeof globalSaptak !== 'undefined' && window.SAPTAK) {
@@ -92,11 +109,13 @@ class RobotRiyaazUI {
         const container = document.getElementById('robot-riyaaz-content');
         if (!container) return;
         
-        const categories = this.exerciseManager.categories;
+        const categories = [...this.exerciseManager.categories];
         const activeCategory = (this.selectedCategory && categories.includes(this.selectedCategory))
             ? this.selectedCategory
             : categories[0];
         this.selectedCategory = activeCategory;
+        const ragaIndex = categories.indexOf('Raga Scores');
+        categories.splice(ragaIndex < 0 ? categories.length : ragaIndex + 1, 0, 'Ear Practice');
         
         let html = `
             <div class="exercise-browser">
@@ -106,7 +125,8 @@ class RobotRiyaazUI {
                 </div>
                 <div class="category-tabs">
                     ${categories.map(cat => `
-                        <button class="category-tab ${cat === activeCategory ? 'active' : ''}" 
+                        <button type="button" class="category-tab ${cat === activeCategory ? 'active' : ''}"
+                                aria-pressed="${cat === activeCategory}"
                                 onclick="robotUI.filterByCategory('${cat}')">
                             ${cat}
                         </button>
@@ -119,6 +139,12 @@ class RobotRiyaazUI {
         `;
         
         container.innerHTML = html;
+        if (!this.earPracticeView) {
+            this.earPracticeView = document.createElement('div');
+            this.earPracticeView.id = 'ear-practice-view';
+            this.earPracticeView.hidden = true;
+        }
+        container.querySelector('.exercise-browser').append(this.earPracticeView);
         this.currentView = 'browser';
     }
     
@@ -149,24 +175,40 @@ class RobotRiyaazUI {
     }
     
     filterByCategory(category) {
-        this.selectedCategory = category;
-        
+        const earPractice = category === 'Ear Practice';
+        const alreadyInEarPractice = !this.earPracticeView.hidden;
         document.querySelectorAll('.category-tab').forEach(tab => {
-            tab.classList.toggle('active', tab.textContent.trim() === category);
+            const selected = tab.textContent.trim() === category;
+            tab.classList.toggle('active', selected);
+            tab.setAttribute('aria-pressed', String(selected));
         });
-        
-        document.getElementById('exercise-list').innerHTML = this.renderExerciseList(category);
+
+        const exercises = document.getElementById('exercise-list');
+        exercises.hidden = earPractice;
+        this.earPracticeView.hidden = !earPractice;
+        if (earPractice) {
+            if (!this.earPractice) {
+                this.earPractice = new EarPracticeUI(this);
+                this.earPractice.open(this.earPracticeView);
+            }
+        } else {
+            if (alreadyInEarPractice) this.earPractice?.close();
+            this.selectedCategory = category;
+            exercises.innerHTML = this.renderExerciseList(category);
+        }
     }
     
     // ============================================
     // EXERCISE DETAIL
     // ============================================
     
-    openExercise(exerciseId) {
-        const { exercise, events } = this.robotSession.selectExercise(exerciseId);
+    openExercise(exerciseId, scopeId = 'full', tempo = null) {
+        const { exercise } = this.robotSession.selectExercise(exerciseId, scopeId);
         this.selectedExercise = exercise;
         this.selectedCategory = exercise.category || this.selectedCategory;
-        this.selectedScopeId = 'full';
+        this.selectedScopeId = scopeId;
+        if (tempo != null) this.robotSession.setTempo(tempo);
+        this.selectedMode = 'singAlong';
         this.currentSubdivision = exercise.swars_per_beat || 1;
         this.robotSession.setSubdivision(this.currentSubdivision);
         
@@ -221,19 +263,25 @@ class RobotRiyaazUI {
                         </div>
                     </div>
                     
+                    ${exercise.compiledScore ? `
                     <div class="subdivision-control">
+                        <label for="session-bpm-slider">Tempo <span id="session-bpm-value">${this.robotSession.tempo}</span> BPM</label>
+                        <input id="session-bpm-slider" type="range" min="${PRACTICE_DEFAULTS.minTempo}"
+                               max="${PRACTICE_DEFAULTS.maxTempo}" value="${this.robotSession.tempo}"
+                               oninput="robotUI.setSessionTempo(this.value)">
+                    </div>` : `<div class="subdivision-control">
                         <label>Speed: <span id="subdivision-value">${sub}x</span></label>
                         <div class="subdivision-selector" id="subdivision-selector">
                             <button onclick="robotUI.setSubdivision(1)" class="${sub === 1 ? 'active' : ''}">1x</button>
                             <button onclick="robotUI.setSubdivision(2)" class="${sub === 2 ? 'active' : ''}">2x</button>
                             <button onclick="robotUI.setSubdivision(4)" class="${sub === 4 ? 'active' : ''}">4x</button>
                         </div>
-                    </div>
+                    </div>`}
                     
                     <div class="mode-selector" id="mode-selector">
                         <button class="mode-btn active" data-mode="singAlong" onclick="robotUI.selectMode('singAlong')">🎶 Sing Along</button>
-                        <button class="mode-btn" data-mode="guidedPractice" onclick="robotUI.selectMode('guidedPractice')">🎓 Guided</button>
-                        <button class="mode-btn" data-mode="selfPractice" onclick="robotUI.selectMode('selfPractice')">🎧 Self Practice</button>
+                        <button class="mode-btn" data-mode="guidedPractice" onclick="robotUI.selectMode('guidedPractice')">${exercise.compiledScore ? 'Repeat After Teacher' : '🎓 Guided'}</button>
+                        ${exercise.compiledScore ? '' : `<button class="mode-btn" data-mode="selfPractice" onclick="robotUI.selectMode('selfPractice')">🎧 Self Practice</button>`}
                     </div>
                     
                     <div class="accompaniment-toggles" id="accompaniment-toggles">
@@ -253,7 +301,7 @@ class RobotRiyaazUI {
         container.innerHTML = html;
         this.currentView = 'detail';
         
-        if (window.robotGurujiUI) {
+        if (window.robotGurujiUI && !exercise.compiledScore) {
             window.robotGurujiUI.setExercise(exercise);
         }
     }
@@ -291,6 +339,9 @@ class RobotRiyaazUI {
         if (this.currentView === 'session') {
             this.showSessionView();
         }
+        if (this.selectedExercise.compiledScore && this.currentView === 'detail') {
+            document.querySelector('.swar-display').innerHTML = this.buildSwarDisplay(this.selectedExercise);
+        }
         return events;
     }
 
@@ -316,6 +367,23 @@ class RobotRiyaazUI {
     }
     
     buildSwarDisplay(exercise) {
+        if (exercise.compiledScore) {
+            const score = exercise.compiledScore;
+            const groups = new Map();
+            for (const event of score.timeline(this.selectedScopeId).events) {
+                if (!groups.has(event.direction)) groups.set(event.direction, []);
+                groups.get(event.direction).push(event);
+            }
+            return [...groups].map(([id, events]) => `
+                <div class="swar-line">
+                    <span class="line-label">${score.scopes.get(id).label}</span>
+                    <div class="swars">${events.map(event => `
+                        <span class="swar ${event.swar ? '' : 'rest'}">${this.scoreSwar(event)}
+                            ${event.durationMatras !== 1 ? `<small>${event.durationMatras}</small>` : ''}
+                            ${event.lyric ? `<span class="swar-lyric">${event.lyric}</span>` : ''}
+                        </span>`).join('')}</div>
+                </div>`).join('');
+        }
         let html = '';
         
         const renderSwarLine = (swars, label, direction) => {
@@ -335,22 +403,27 @@ class RobotRiyaazUI {
             `;
         };
         
-        const renderPhrases = (phrases, label, direction) => {
+        const renderPhrases = (phrases, label, direction, lyrics) => {
             if (!phrases) return '';
-            
+
             return `
                 <div class="swar-phrases ${direction}">
                     <span class="line-label">${label}</span>
                     <div class="phrases">
-                        ${phrases.map(phrase => `
-                            <div class="phrase">
-                                ${phrase.map(s => {
-                                    if (s === '-') return '<span class="swar rest">-</span>';
+                        ${phrases.map((phrase, phraseIdx) => {
+                            const phraseLyrics = Array.isArray(lyrics) ? lyrics[phraseIdx] : null;
+                            return `
+                            <div class="phrase ${phraseLyrics ? 'has-lyrics' : ''}">
+                                ${phrase.map((s, swarIdx) => {
+                                    const lyric = phraseLyrics ? phraseLyrics[swarIdx] : null;
+                                    const lyricHtml = lyric ? `<span class="swar-lyric">${lyric}</span>` : '';
+                                    if (s === '-') return `<span class="swar rest">-${lyricHtml}</span>`;
                                     const info = this.exerciseManager.getSwarInfo(s) || {};
-                                    return `<span class="swar">${info.hindi || s}</span>`;
+                                    return `<span class="swar">${info.hindi || s}${lyricHtml}</span>`;
                                 }).join('')}
                             </div>
-                        `).join('')}
+                            `;
+                        }).join('')}
                     </div>
                 </div>
             `;
@@ -381,16 +454,19 @@ class RobotRiyaazUI {
         if (exercise.lesson_sections) {
             exercise.lesson_sections.forEach(section => {
                 const startBeat = section.start_beat ? ` · starts matra ${section.start_beat}` : '';
+                const taalNote = section.label_note ? ` · ${section.label_note}` : '';
                 html += renderPhrases(
                     section.phrases,
-                    `${section.label_hindi || section.label || 'Section'}${startBeat}`,
-                    section.id || 'section'
+                    `${section.label_hindi || section.label || 'Section'}${taalNote}${startBeat}`,
+                    section.id || 'section',
+                    section.lyrics
                 );
                 (section.parts || []).forEach(part => {
                     html += renderPhrases(
                         part.phrases,
-                        `${section.label_hindi || section.label || 'Section'} - ${part.label_hindi || part.label || 'Part'}${startBeat}`,
-                        `${section.id || 'section'}-${part.id || 'part'}`
+                        `${section.label_hindi || section.label || 'Section'} - ${part.label_hindi || part.label || 'Part'}${taalNote}${startBeat}`,
+                        `${section.id || 'section'}-${part.id || 'part'}`,
+                        part.lyrics
                     );
                 });
             });
@@ -430,6 +506,10 @@ class RobotRiyaazUI {
         }
         
         return html;
+    }
+
+    scoreSwar(event) {
+        return this.exerciseManager.getSwarInfo(event.swar)?.hindi || event.swar || '-';
     }
     
     setSessionTempo(bpm) {
@@ -507,7 +587,16 @@ class RobotRiyaazUI {
         }
     }
     
+    canChangeInstrument() {
+        const session = this.robotSession?.state;
+        const tutor = window.robotGurujiUI?.tutorSession?.state;
+        return !this.earPractice?.run &&
+            (!session || session === 'idle' || session === 'complete') &&
+            (!tutor || tutor === 'idle' || tutor === 'complete');
+    }
+
     async startSession() {
+        if (this.practiceVoices?.busy) return;
         this._syncSaptakToEngines();
         this.showSessionView();
         await this.robotSession.startSession(this.selectedMode);
@@ -531,7 +620,7 @@ class RobotRiyaazUI {
     
     stopSession() {
         this.robotSession.stop();
-        this.openExercise(this.selectedExercise.id);
+        this.openExercise(this.selectedExercise.id, this.selectedScopeId, this.robotSession.tempo);
     }
     
     async runSelfTest() {
@@ -561,14 +650,24 @@ class RobotRiyaazUI {
         const khalis = taal ? (taal.khali_beats || taal.khalis || []) : [];
         const bols = taal ? (taal.bols || []) : [];
         
-        const totalBeatColumns = Math.max(1, Math.ceil(events.length / subdivision));
+        const score = exercise.compiledScore;
+        const timeline = score?.timeline(this.selectedScopeId);
+        const totalBeatColumns = Math.max(1, timeline
+            ? Math.ceil(timeline.entry + timeline.period)
+            : Math.ceil(events.length / subdivision));
+        const scoreColumns = new Map();
+        if (score) events.forEach((event, i) => {
+            const beat = Math.floor(event.beatIndex);
+            if (!scoreColumns.has(beat)) scoreColumns.set(beat, []);
+            scoreColumns.get(beat).push(i);
+        });
         const currentBpm = this.robotSession?.tempo || exercise.tempo_bpm;
         
         let beatColumnsHtml = '';
         for (let b = 0; b < totalBeatColumns; b++) {
             const taalBeatIdx = b % totalTaalBeats;
             const beatNum = taalBeatIdx + 1;
-            const isSam = beatNum === 1;
+            const isSam = (!score || taal) && beatNum === (taal?.sam_beat || 1);
             const isTali = !isSam && talis.includes(beatNum);
             const isKhali = khalis.includes(beatNum);
             
@@ -581,11 +680,12 @@ class RobotRiyaazUI {
             const bol = bols[taalBeatIdx] || '';
             
             let subcellsHtml = '';
-            for (let s = 0; s < subdivision; s++) {
-                const eventIdx = b * subdivision + s;
+            const indices = score ? (scoreColumns.get(b) || [])
+                : Array.from({ length: subdivision }, (_, s) => b * subdivision + s);
+            for (const eventIdx of indices) {
                 const event = events[eventIdx];
                 const swarLabel = event
-                    ? (this.exerciseManager.getSwarInfo(event.swar)?.hindi || event.swar)
+                    ? this.scoreSwar(event)
                     : '-';
                 const isEmpty = !event;
                 
@@ -600,10 +700,10 @@ class RobotRiyaazUI {
                 <div class="${colClass}" data-beat-col="${b}">
                     <div class="beat-cell">
                         <span class="beat-marker">${marker}</span>
-                        <span class="beat-num">${beatNum}</span>
+                        <span class="beat-num">${score && !taal ? '' : beatNum}</span>
                         <span class="beat-bol">${bol}</span>
                     </div>
-                    <div class="swar-group">${subcellsHtml}</div>
+                    <div class="swar-group">${subcellsHtml || '<div class="swar-subcell rest">–</div>'}</div>
                 </div>`;
         }
         
@@ -619,7 +719,7 @@ class RobotRiyaazUI {
                     <div class="status-text">Preparing...</div>
                 </div>
                 
-                <div class="session-controls-bar">
+                ${score ? '' : `<div class="session-controls-bar">
                     <div class="subdivision-compact">
                         <label>Speed</label>
                         <div class="subdivision-selector" id="session-subdivision-selector">
@@ -628,7 +728,7 @@ class RobotRiyaazUI {
                             <button onclick="robotUI.setSubdivision(4)" class="${subdivision === 4 ? 'active' : ''}">4x</button>
                         </div>
                     </div>
-                </div>
+                </div>`}
                 
                 <div class="dual-strip-container" id="dual-strip-container">
                     <div class="strip-labels">
@@ -676,6 +776,7 @@ class RobotRiyaazUI {
             'demoPhase': { icon: '🕉️', text: 'Watch & Listen...' },
             'demo': { icon: '🕉️', text: 'Watch & Listen' },
             'practice': { icon: '🎤', text: 'Your turn!' },
+            'response': { icon: '🎤', text: 'Your turn!' },
             'selfPractice': { icon: '🎵', text: 'Self Practice...' },
             'grading': { icon: '📊', text: 'Analyzing...' },
             'complete': { icon: '✅', text: 'Complete!' }
@@ -696,9 +797,14 @@ class RobotRiyaazUI {
     
     onSwarPlayed(event, index, total) {
         const currentSwarEl = document.getElementById('current-swar');
+        if (!event) {
+            if (currentSwarEl) currentSwarEl.textContent = '-';
+            document.querySelector('.swar-subcell.active')?.classList.remove('active');
+            return;
+        }
         if (currentSwarEl) {
             const swarInfo = this.exerciseManager.getSwarInfo(event.swar) || {};
-            currentSwarEl.textContent = swarInfo.hindi || event.swar;
+            currentSwarEl.textContent = swarInfo.hindi || event.swar || '-';
             currentSwarEl.className = 'current-swar pulse';
             setTimeout(() => currentSwarEl.classList.remove('pulse'), 200);
         }
@@ -713,7 +819,8 @@ class RobotRiyaazUI {
             else cell.classList.add('upcoming');
         });
         
-        const currentBeatCol = Math.floor(index / this.currentSubdivision);
+        const currentBeatCol = Math.floor(this.selectedExercise.compiledScore
+            ? event.beatIndex : index / this.currentSubdivision);
         const beatColumns = document.querySelectorAll('.beat-column');
         beatColumns.forEach((col, i) => {
             col.classList.toggle('current', i === currentBeatCol);
@@ -736,6 +843,9 @@ class RobotRiyaazUI {
         beatColumns.forEach((col, i) => {
             col.classList.toggle('current', i === beatIndex);
         });
+        if (this.selectedExercise?.compiledScore) {
+            beatColumns[beatIndex]?.scrollIntoView({ inline: 'center', block: 'nearest' });
+        }
     }
     
     onGrade(grade) {

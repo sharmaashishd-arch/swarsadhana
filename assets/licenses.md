@@ -45,24 +45,13 @@
 
 ---
 
-## Accordion SoundFont (SF2) — Flutter swar playback
+## Practice Instruments
 
-**File:** `assets/soundfonts/accordion_fluidr3.sf2`
-**Source:** Extracted from [FluidR3 GM](https://musical-artifacts.com/artifacts/738) — GM Program 21 (Accordion)
-**Original SoundFont:** [FluidR3 GM](https://member.keymusician.com/Member/FluidR3_GM/index.html) by Frank Wen et al.
-**License:** Public domain (FluidR3 GM is released as public domain)
-**Description:** Multi-sampled accordion preset (12 zones) from the FluidR3 General MIDI SoundFont. Same instrument as the web engine's WebAudioFont accordion, ensuring cross-platform tonal parity.
-**Replaces:** `harmonium.sf2` (Wetthasinghe's Harmonium, CC-BY 4.0) — removed for quality parity with the web engine.
+- Flutter uses single-program SF2 banks from Frank Wen's [FluidR3 GM](https://packages.debian.org/stable/fluid-soundfont-gm). See the [bundled notices](soundfonts/Licenses.txt).
+- Web uses the corresponding sample presets from [WebAudioFont instrument data](https://github.com/surikov/webaudiofontdata) by Srgy Surkv. The data repository uses the MIT license.
+- The Harmonium option uses GM accordion, a reed-instrument approximation. The Flute option uses GM concert flute.
 
----
-
-## WebAudioFont Accordion Preset (Web only)
-
-**File:** `web/js/webaudiofont/0210_FluidR3_GM_sf2_file.js`
-**Source:** [WebAudioFont](https://github.com/surikov/webaudiofont) by Srgy Surkv
-**Original SoundFont:** [FluidR3 GM](https://member.keymusician.com/Member/FluidR3_GM/index.html)
-**License:** [MIT License](https://github.com/surikov/webaudiofont/blob/master/LICENSE) (WebAudioFont); FluidR3 GM is public domain.
-**Description:** GM Program 21 (Accordion) used for swar demo playback on web. Provides a rich, bellows-driven sound similar to an Indian harmonium.
+To add a voice, add it to `assets/soundfonts/instruments.json`, include its matching WebAudioFont file and mirror the catalog into `web/assets/soundfonts/`. To extract a Flutter SF2 from the full GM bank, run `python3 scripts/extract_swar_soundfonts.py /path/to/FluidR3_GM.sf2 assets/soundfonts <instrument-id>`. Add the web preset to the service worker precache for offline access.
 
 ---
 

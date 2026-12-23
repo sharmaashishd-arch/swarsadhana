@@ -139,6 +139,51 @@ flutter pub get
 flutter run
 ```
 
+## Song Decomposer
+
+The [local Python Song Decomposer](docs/song-decomposer.md) analyzes a recording
+and exports aligned WAV layers, draft swara notation, and GarageBand-ready MIDI.
+
+## Ear Practice
+
+In the Exercise Library, select **Ear Practice** next to **Raga Scores**. Play Sa, listen to a generated
+phrase of 1–8 swars, and enter what you heard in order. The answer stays hidden
+until you check it. Bilawal is the default. Other thaats use their shuddha subset,
+and Bhupali and Durga draw contiguous passages from authored examples.
+
+Add note sets and phrase examples in `assets/exercises/ear_practice.json`. Copy
+the file to `web/assets/exercises/ear_practice.json` for web packaging. The test
+suite verifies that the copies match. Altered or octave-marked notes never enter
+the keypad, and a raga window cannot cross an excluded note.
+
+## Raga Scores
+
+Open **Raga Scores** in the practice library. Choose a composition, part, or
+phrase, then set the tabla tempo and choose Sing Along or Repeat After Teacher.
+Both modes loop at the selected entry phase. Change tempo from the practice
+setup before starting a new run.
+
+Add compositions in `assets/exercises/raga_scores.json`. Each record has a
+stable `id`, `raga_id`, title, category, optional `taal_id`, and a `score`.
+The score contains labeled parts and phrases with stable IDs. Event cells use
+`[swar, durationInTicks, optionalLyric]`. For example, with two ticks per matra,
+`[".Sa", 4]` holds upper Sa for two matras, `[null, 2]` is a one-matra rest,
+and two successive one-tick notes share a matra. A leading dot marks taar saptak
+and a trailing dot marks mandra saptak. Keep rearticulations as separate events.
+
+`entry_matra` is 1-based and can be specified on the score, part, or phrase.
+A scope without an explicit entry follows the preceding score timing. Leave
+`taal_id` and entry markers out for a guide-paced phrase without tabla. Keep
+alternate renditions as separate records. Store document,
+page, audio cue, and review status in `source` beside the transcription.
+
+Mirror the score asset for the web build with
+`cp assets/exercises/raga_scores.json web/assets/exercises/raga_scores.json`.
+The web tests check the mirror against the canonical file. The shared test
+fixture in `test/fixtures/raga_timeline.json` exercises a third raga in Dadra
+without extending either player. The included teacher examples mix complete
+Swara Geets and labeled excerpts. Recording cues are candidate matches.
+
 ## Audio Assets (Flutter Version Only)
 
 The web version uses synthesized audio and doesn't require audio files. For the Flutter version, audio samples should be:

@@ -1,0 +1,23 @@
+{
+  "swars": ["S", "r", "R", "g", "G", "m", "M", "P", "d", "D", "n", "N"],
+  "western": ["C", "C#", "D", "D#", "E", "F", "F#", "G", "G#", "A", "A#", "B"],
+  "thaats": {
+    "Bilawal": ["S", "R", "G", "m", "P", "D", "N"],
+    "Kalyan": ["S", "R", "G", "M", "P", "D", "N"],
+    "Khamaj": ["S", "R", "G", "m", "P", "D", "n"],
+    "Kafi": ["S", "R", "g", "m", "P", "D", "n"],
+    "Asavari": ["S", "R", "g", "m", "P", "d", "n"],
+    "Bhairavi": ["S", "r", "g", "m", "P", "d", "n"],
+    "Bhairav": ["S", "r", "G", "m", "P", "d", "N"],
+    "Marwa": ["S", "r", "G", "M", "P", "D", "N"],
+    "Poorvi": ["S", "r", "G", "M", "P", "d", "N"],
+    "Todi": ["S", "r", "g", "M", "P", "d", "N"]
+  },
+  "supplemental_taals": {
+    "DEEPCHANDI_14": {
+      "name": "Deepchandi", "beats": 14, "vibhag": [3, 4, 3, 4],
+      "sam_beat": 1, "tali_beats": [1, 4, 11], "khali_beats": [8]
+    }
+  },
+  "laya_cutoffs_bpm": [65, 125]
+}

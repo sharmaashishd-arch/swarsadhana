@@ -1,5 +1,6 @@
 import 'package:equatable/equatable.dart';
 import '../../../core/constants/music_constants.dart';
+import 'raga_score.dart';
 
 /// Represents a single exercise in the Sadhana system
 class Exercise extends Equatable {
@@ -20,6 +21,7 @@ class Exercise extends Equatable {
   final List<List<String>>? avrohGroups;
   final List<LessonSection> lessonSections;
   final RagaInfo? raga;
+  final RagaScore? score;
   final DisplayInfo? display;
   final ExerciseDefaults defaults;
 
@@ -41,17 +43,25 @@ class Exercise extends Equatable {
     this.avrohGroups,
     this.lessonSections = const [],
     this.raga,
+    this.score,
     this.display,
     this.defaults = const ExerciseDefaults(),
   });
 
-  factory Exercise.fromJson(Map<String, dynamic> json) {
+  factory Exercise.fromJson(Map<String, dynamic> json, {int? taalBeats}) {
     return Exercise(
       id: json['id'] as String,
       title: json['title'] as String,
       category: json['category'] as String,
       description: json['description'] as String?,
       ragaMode: json['raga_mode'] as String? ?? 'neutral',
+      score: json['score'] == null
+          ? null
+          : RagaScore.fromJson(
+              json['score'] as Map<String, dynamic>,
+              taalBeats,
+              (json['playback_plan']?['count_in_beats'] as int?) ?? 4,
+            ),
       taalId: json['taal_id'] as String?,
       tempoBpm: json['tempo_bpm'] as int? ?? PracticeDefaults.tempo,
       swarsPerBeat: json['swars_per_beat'] as int? ?? 1,
@@ -219,6 +229,18 @@ class Exercise extends Equatable {
   }
 
   List<PracticeScope> practiceScopes() {
+    final compiled = score;
+    if (compiled != null) {
+      return [
+        for (final scope in compiled.scopes.values)
+          PracticeScope(
+              id: scope.id,
+              label: scope.label,
+              startBeat: compiled.cycle == 0
+                  ? null
+                  : scope.start % compiled.cycle ~/ compiled.unit + 1),
+      ];
+    }
     final scopes = <PracticeScope>[
       const PracticeScope(id: 'full', label: 'Full raga'),
     ];
@@ -645,7 +667,8 @@ class ExerciseLibrary {
     this.accompanimentDefaults = const AccompanimentDefaults(),
   });
 
-  factory ExerciseLibrary.fromJson(Map<String, dynamic> json) {
+  factory ExerciseLibrary.fromJson(Map<String, dynamic> json,
+      {Map<String, dynamic>? scorePack}) {
     final taals = <String, ExerciseTaal>{};
     (json['taals'] as Map<String, dynamic>?)?.forEach((key, value) {
       taals[key] = ExerciseTaal.fromJson(value);
@@ -656,14 +679,36 @@ class ExerciseLibrary {
       swaras[key] = SwarInfo.fromJson(value);
     });
 
+    if (scorePack != null && scorePack['version'] != 1) {
+      throw const FormatException('Unsupported raga score version');
+    }
+    final exercises = <Exercise>[];
+    final ids = <String>{};
+    for (final record in [
+      ...(json['exercises'] as List? ?? const []),
+      ...(scorePack?['exercises'] as List? ?? const []),
+    ]) {
+      final taalId = record['taal_id'];
+      if (record['score'] != null &&
+          taalId != null &&
+          !taals.containsKey(taalId)) {
+        throw FormatException('Unknown score taal: $taalId');
+      }
+      final exercise =
+          Exercise.fromJson(record, taalBeats: taals[taalId]?.beats);
+      if (!ids.add(exercise.id)) {
+        throw FormatException('Duplicate exercise: ${exercise.id}');
+      }
+      exercises.add(exercise);
+    }
     return ExerciseLibrary(
       version: json['version'] as String? ?? '1.0',
       title: json['title'] as String? ?? 'Exercises',
-      categories: (json['categories'] as List<dynamic>?)?.cast<String>() ?? [],
-      exercises: (json['exercises'] as List<dynamic>?)
-              ?.map((e) => Exercise.fromJson(e))
-              .toList() ??
-          [],
+      categories: <String>{
+        ...((json['categories'] as List?)?.cast<String>() ?? const []),
+        for (final exercise in exercises) exercise.category
+      }.toList(),
+      exercises: exercises,
       taals: taals,
       swaras: swaras,
       accompanimentDefaults: json['accompaniment_defaults'] != null

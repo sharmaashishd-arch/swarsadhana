@@ -226,19 +226,79 @@ describe('Exercise defaults in JSON', () => {
             ex.category === 'Beginner Ragas'
         );
         expect(ragas.length).toBe(5);
-        ragas.forEach(ex => {
-            const swargeet = ex.lesson_sections?.find(section => section.id === 'swargeet');
-            expect(swargeet).toBeDefined();
-            expect(swargeet.label).toBe('Swargeet');
-            expect(swargeet.parts.map(part => part.id)).toEqual([
-                'sthayi',
-                'antara',
-                'aalap',
-            ]);
-            swargeet.parts.forEach(part => {
-                expect(part.phrases.length).toBeGreaterThan(0);
+        // Ragas with the simpler combined "Swargeet" section (Yaman/Kafi/Khamaj).
+        const combinedSwargeetIds = ['RAGA_YAMAN_01', 'RAGA_KAFI_01', 'RAGA_KHAMAJ_01'];
+        ragas
+            .filter(ex => combinedSwargeetIds.includes(ex.id))
+            .forEach(ex => {
+                const swargeet = ex.lesson_sections?.find(s => s.id === 'swargeet');
+                expect(swargeet).toBeDefined();
+                expect(swargeet.label).toBe('Swargeet');
+                expect(swargeet.parts.map(part => part.id)).toEqual([
+                    'sthayi',
+                    'antara',
+                    'aalap',
+                ]);
+                swargeet.parts.forEach(part => {
+                    expect(part.phrases.length).toBeGreaterThan(0);
+                });
             });
+        // Ragas sourced from study PDFs split Swara Geet and Aalap into
+        // separate sections (Durga, Bhupali).
+        const richRagaIds = ['RAGA_DURGA_01', 'RAGA_BHUPALI_01'];
+        ragas
+            .filter(ex => richRagaIds.includes(ex.id))
+            .forEach(ex => {
+                const swargeet = ex.lesson_sections?.find(s => s.id === 'swargeet');
+                expect(swargeet).toBeDefined();
+                expect(swargeet.parts.map(part => part.id)).toEqual(['sthayi', 'antara']);
+                swargeet.parts.forEach(part => {
+                    expect(part.phrases.length).toBeGreaterThan(0);
+                });
+                const aalap = ex.lesson_sections?.find(s => s.id === 'aalap_1');
+                expect(aalap).toBeDefined();
+            });
+    });
+
+    test('beginner ragas include a combined Aaroh-Avroh section', () => {
+        const ragas = exerciseManager.exercises.filter(ex =>
+            ex.category === 'Beginner Ragas'
+        );
+        expect(ragas.length).toBe(5);
+        ragas.forEach(ex => {
+            const sections = ex.lesson_sections;
+            const combined = sections.find(section => section.id === 'aaroh_avroh');
+            const aaroh = sections.find(section => section.id === 'aaroh');
+            const avroh = sections.find(section => section.id === 'avroh');
+
+            expect(combined).toBeDefined();
+            expect(combined.label).toBe('Aaroh-Avroh');
+            // Combined section keeps the standalone aaroh/avroh available too.
+            expect(aaroh).toBeDefined();
+            expect(avroh).toBeDefined();
+            // Combined = aaroh phrases followed by avroh phrases.
+            expect(combined.phrases).toEqual([
+                ...aaroh.phrases,
+                ...avroh.phrases,
+            ]);
+            // Scope appears right after 'full', before standalone 'aaroh'.
+            const scopeIds = exerciseManager.getPracticeScopes(ex).map(s => s.id);
+            expect(scopeIds.indexOf('aaroh_avroh')).toBe(1);
+            expect(scopeIds.indexOf('aaroh_avroh'))
+                .toBeLessThan(scopeIds.indexOf('aaroh'));
         });
+    });
+
+    test('flattening the Aaroh-Avroh scope ascends then descends', () => {
+        const yaman = exerciseManager.exercises.find(ex =>
+            ex.id === 'RAGA_YAMAN_01'
+        );
+        const events = exerciseManager.flattenExercise(yaman, 'aaroh_avroh');
+
+        expect(events.map(e => e.swar)).toEqual([
+            'Sa', 'Re', 'Ga', 'ma', 'Pa', 'Dha', 'Ni', '.Sa',
+            '.Sa', 'Ni', 'Dha', 'Pa', 'ma', 'Ga', 'Re', 'Sa',
+        ]);
     });
 
     test('Bhupali swargeet starts from 9th matra in Teentaal', () => {

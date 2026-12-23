@@ -1,0 +1,24 @@
+{
+  "exercise": {
+    "id": "yaman_verification",
+    "raga_id": "yaman",
+    "category": "Raga Scores",
+    "title": "Yaman · Verification exercise",
+    "taal_id": "DADRA_6",
+    "tempo_bpm": 120,
+    "score": {
+      "ticks_per_matra": 2,
+      "parts": [
+        {"id": "opening", "label": "Opening movement", "phrases": [
+          {"id": "turn", "label": "Turn", "entry_matra": 6, "events": [["Ni.", 3], [null, 1], ["Re", 1], ["Ga", 1]]},
+          {"id": "landing", "label": "Landing", "events": [["Ga", 2]]}
+        ]}
+      ]
+    }
+  },
+  "vectors": [
+    {"scope": "full", "entry": 10, "duration": 8, "period": 12, "ticks": [10, 13, 14, 15, 16]},
+    {"scope": "opening:turn", "entry": 10, "duration": 6, "period": 12, "ticks": [10, 13, 14, 15]},
+    {"scope": "opening:landing", "entry": 16, "duration": 2, "period": 12, "ticks": [16]}
+  ]
+}

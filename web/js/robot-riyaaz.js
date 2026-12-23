@@ -36,6 +36,23 @@ class ExerciseManager {
             this.categories = data.categories || [];
             this.defaultSettings = data.default_settings || {};
             this.accompanimentDefaults = data.accompaniment_defaults || {};
+            if (jsonPath === '/assets/exercises/hindustani_class1.json') {
+                const response = await fetch('/assets/exercises/raga_scores.json');
+                if (!response.ok) throw new Error('Could not load raga scores');
+                const pack = await response.json();
+                if (pack.version !== 1) throw new Error('Unsupported raga score version');
+                const ids = new Set(this.exercises.map(exercise => exercise.id));
+                for (const exercise of pack.exercises) {
+                    if (ids.has(exercise.id)) throw new Error('Duplicate exercise: ' + exercise.id);
+                    ids.add(exercise.id);
+                    const taal = this.getTaal(exercise.taal_id);
+                    if (exercise.taal_id && !taal) throw new Error('Unknown score taal');
+                    exercise.compiledScore = new RagaScore(exercise.score, taal,
+                        exercise.playback_plan?.count_in_beats ?? 4);
+                    if (!this.categories.includes(exercise.category)) this.categories.push(exercise.category);
+                    this.exercises.push(exercise);
+                }
+            }
             this.loaded = true;
             
             console.log(`📚 Loaded ${this.exercises.length} exercises`);
@@ -94,6 +111,7 @@ class ExerciseManager {
      * Returns: [{ swar: 'Sa', beatIndex: 0, groupIndex: 0 }, ...]
      */
     getPracticeScopes(exercise) {
+        if (exercise.compiledScore) return [...exercise.compiledScore.scopes.values()];
         const scopes = [{ id: 'full', label: 'Full raga' }];
 
         if (exercise.aaroh || exercise.aaroh_phrases || exercise.aaroh_groups) {
@@ -124,6 +142,7 @@ class ExerciseManager {
     }
 
     flattenExercise(exercise, scopeId = 'full') {
+        if (exercise.compiledScore) return exercise.compiledScore.timeline(scopeId).events;
         const events = [];
         let beatIndex = 0;
         const includeWholeExercise = !scopeId || scopeId === 'full';
@@ -287,6 +306,95 @@ class RobotPlayer {
         this.swarsPerBeat = exercise.swars_per_beat || 1;
         this.countInBeats = exercise.playback_plan?.count_in_beats || 4;
     }
+
+    async playScore(timeline, repeatAfterTeacher, onPhase) {
+        const run = { cancelWait: null };
+        this.scoreRun = run;
+        this.isPlaying = true;
+        const valid = () => this.scoreRun === run;
+        const seconds = 60 / this.tempo;
+        const taal = window.exerciseManager.getTaal(this.currentExercise.taal_id);
+        const defaults = window.exerciseManager.getAccompanimentDefaults();
+        try {
+            await this.audioEngine.init();
+            if (!valid()) return;
+            const clock = this.audioEngine.ctx;
+            if (clock.state === 'suspended') {
+                await clock.resume();
+                if (!valid()) return;
+            }
+            if (this._tanpuraEnabled && defaults.tanpuraEnabled) {
+                this.tanpura.setVolume(defaults.tanpuraVolume);
+                await this.tanpura.start();
+                if (!valid()) return;
+            }
+            let origin = this.audioEngine.ctx.currentTime;
+            if (taal && this._tablaEnabled && defaults.tablaEnabled) {
+                this.tabla.stop();
+                this.tabla.setVolume(defaults.tablaVolume);
+                this.tabla.setTempo(this.tempo);
+                origin = await this.tabla.start(taal) ?? origin;
+                if (!valid()) return;
+            }
+            const at = async tick => {
+                const time = origin + tick * seconds / timeline.unit;
+                while (valid() && time - clock.currentTime > 0.003) {
+                    const delay = Math.min(250, (time - clock.currentTime) * 1000);
+                    await new Promise(resolve => {
+                        const timer = setTimeout(resolve, delay);
+                        run.cancelWait = () => { clearTimeout(timer); resolve(); };
+                    });
+                    run.cancelWait = null;
+                }
+                return time;
+            };
+            onPhase('counting');
+            const events = timeline.events;
+            const columns = new Map();
+            const endTick = timeline.entryTick + timeline.periodTicks;
+            for (let tick = 0; tick < endTick; tick += timeline.unit) {
+                columns.set(tick, []);
+            }
+            events.forEach((event, index) => {
+                if (!columns.has(event.tick)) columns.set(event.tick, []);
+                columns.get(event.tick).push(index);
+            });
+            const ends = new Set(events.map(event => event.tick + event.duration));
+            for (const end of ends) {
+                if (end < endTick && !columns.has(end)) columns.set(end, []);
+            }
+            if (!columns.has(timeline.entryTick)) columns.set(timeline.entryTick, []);
+            const ticks = [...columns.keys()].sort((a, b) => a - b);
+            for (let pass = 0; valid(); pass++) {
+                const response = repeatAfterTeacher && pass % 2 === 1;
+                for (const tick of ticks) {
+                    if (pass > 0 && tick < timeline.entryTick) continue;
+                    const time = await at(tick + pass * timeline.periodTicks);
+                    if (!valid()) return;
+                    if (tick === timeline.entryTick) {
+                        onPhase(response ? 'response' : repeatAfterTeacher ? 'demoPhase' : 'singAlong');
+                    }
+                    if (tick % timeline.unit === 0) this.onBeatCallback?.(tick / timeline.unit, null);
+                    if (ends.has(tick) && !columns.get(tick).length) {
+                        this.onSwarCallback?.(null, -1, events.length);
+                    }
+                    for (const index of columns.get(tick)) {
+                        const event = events[index];
+                        if (!response && event.swar) {
+                            this.swarSynth.playSwar(event.swar,
+                                event.durationMatras * seconds, time);
+                        }
+                        this.onSwarCallback?.(event, index, events.length);
+                    }
+                }
+            }
+        } finally {
+            if (valid()) {
+                this.stop();
+                onPhase('idle');
+            }
+        }
+    }
     
     async play(options = {}) {
         if (this.isPlaying) return;
@@ -385,6 +493,11 @@ class RobotPlayer {
     }
     
     stop() {
+        if (this.scoreRun) {
+            this.scoreRun.cancelWait?.();
+            this.swarSynth.stopNote?.();
+        }
+        this.scoreRun = null;
         this.isPlaying = false;
         
         if (this.tanpura) {
@@ -923,6 +1036,7 @@ class RobotSession {
             this.currentScopeId
         );
         this.robotPlayer.setExercise(this.currentExercise, this.currentEvents);
+        this.robotPlayer.setTempo(this.tempo);
         return this.currentEvents;
     }
     
@@ -953,6 +1067,14 @@ class RobotSession {
                 this.onBeatCallback(beatIndex, swarIndex);
             }
         });
+
+        if (this.currentExercise?.compiledScore) {
+            await this.robotPlayer.playScore(
+                this.currentExercise.compiledScore.timeline(this.currentScopeId),
+                this.currentMode === PRACTICE_MODES.GUIDED,
+                state => this.setState(state));
+            return;
+        }
         
         switch (this.currentMode) {
             case PRACTICE_MODES.SING_ALONG:

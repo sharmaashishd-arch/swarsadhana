@@ -6,6 +6,7 @@ import 'package:flutter_soloud/flutter_soloud.dart';
 
 import '../models/exercise.dart';
 import '../models/grading.dart';
+import '../models/raga_score.dart';
 import '../../../core/audio/swar_player.dart';
 import '../../../core/constants/music_constants.dart';
 import '../../tanpura/providers/tanpura_provider.dart';
@@ -23,6 +24,13 @@ class RobotRiyaazProvider extends ChangeNotifier {
   Exercise? _selectedExercise;
   String _selectedCategory = '';
   List<SwarEvent> _currentEvents = [];
+  ScoreTimeline? _scoreTimeline;
+  final Map<int, List<int>> scoreColumns = {};
+  int scoreColumnsWidth = 1;
+  Object? _scoreRun;
+  Timer? _scoreTimer;
+  Completer<void>? _scoreWait;
+  Future<void> _scoreSetup = Future.value();
   String _selectedScopeId = 'full';
 
   RobotSessionState _sessionState = RobotSessionState.idle;
@@ -57,6 +65,7 @@ class RobotRiyaazProvider extends ChangeNotifier {
   String get selectedCategory => _selectedCategory;
   Exercise? get selectedExercise => _selectedExercise;
   List<SwarEvent> get currentEvents => _currentEvents;
+  ScoreTimeline? get scoreTimeline => _scoreTimeline;
   String get selectedScopeId => _selectedScopeId;
   List<PracticeScope> get practiceScopes =>
       _selectedExercise?.practiceScopes() ?? const [];
@@ -74,7 +83,7 @@ class RobotRiyaazProvider extends ChangeNotifier {
   AccompanimentDefaults get accompanimentDefaults =>
       _library?.accompanimentDefaults ?? const AccompanimentDefaults();
 
-  Future<void> loadExercises() async {
+  Future<void> loadExercises({AssetBundle? bundle}) async {
     if (_isLoading || _library != null) return;
 
     _isLoading = true;
@@ -82,10 +91,14 @@ class RobotRiyaazProvider extends ChangeNotifier {
     notifyListeners();
 
     try {
-      final jsonString = await rootBundle
-          .loadString('assets/exercises/hindustani_class1.json');
+      final assets = bundle ?? rootBundle;
+      final jsonString =
+          await assets.loadString('assets/exercises/hindustani_class1.json');
       final jsonData = json.decode(jsonString) as Map<String, dynamic>;
-      _library = ExerciseLibrary.fromJson(jsonData);
+      final scoreJson =
+          await assets.loadString('assets/exercises/raga_scores.json');
+      _library =
+          ExerciseLibrary.fromJson(jsonData, scorePack: json.decode(scoreJson));
       if (_selectedCategory.isEmpty && _library!.categories.isNotEmpty) {
         _selectedCategory = _library!.categories.first;
       }
@@ -122,7 +135,11 @@ class RobotRiyaazProvider extends ChangeNotifier {
     if (_selectedExercise != null) {
       _selectedCategory = _selectedExercise!.category;
       _selectedScopeId = 'full';
-      _currentEvents = _selectedExercise!.flatten(scopeId: _selectedScopeId);
+      _resolveEvents();
+      if (_scoreTimeline != null ||
+          _currentMode == PracticeMode.guidedPractice) {
+        _currentMode = PracticeMode.singAlong;
+      }
       _tempo = _selectedExercise!.tempoBpm;
       _subdivision = _selectedExercise!.swarsPerBeat;
       _currentEventIndex = 0;
@@ -136,13 +153,39 @@ class RobotRiyaazProvider extends ChangeNotifier {
   void selectPracticeScope(String scopeId) {
     if (_selectedExercise == null || _selectedScopeId == scopeId) return;
     _selectedScopeId = scopeId;
-    _currentEvents = _selectedExercise!.flatten(scopeId: _selectedScopeId);
+    _resolveEvents();
     _currentEventIndex = 0;
     _currentBeatIndex = -1;
     _currentSwar = null;
     _results.clear();
     _report = null;
     notifyListeners();
+  }
+
+  void _resolveEvents() {
+    final timeline = _selectedExercise!.score?.timeline(_selectedScopeId);
+    _scoreTimeline = timeline;
+    _currentEvents = timeline == null
+        ? _selectedExercise!.flatten(scopeId: _selectedScopeId)
+        : [
+            for (final (index, event) in timeline.events.indexed)
+              SwarEvent(
+                  swar: event.swar ?? '-',
+                  beatIndex: event.tick ~/ timeline.unit,
+                  direction: event.scopeId,
+                  index: index),
+          ];
+    scoreColumns.clear();
+    scoreColumnsWidth = 1;
+    if (timeline != null) {
+      for (final event in _currentEvents) {
+        final column = scoreColumns.putIfAbsent(event.beatIndex, () => []);
+        column.add(event.index);
+        if (column.length > scoreColumnsWidth) {
+          scoreColumnsWidth = column.length;
+        }
+      }
+    }
   }
 
   void setSelectedCategory(String category) {
@@ -241,6 +284,12 @@ class RobotRiyaazProvider extends ChangeNotifier {
     if (_selectedExercise == null || _currentEvents.isEmpty) return;
 
     _currentMode = mode;
+    final timeline = _scoreTimeline;
+    if (timeline != null) {
+      if (_scoreRun != null) stopSession();
+      await _runScore(timeline, mode == PracticeMode.guidedPractice);
+      return;
+    }
     await _stopAccompaniment();
     _beatCursorTimer?.cancel();
 
@@ -271,6 +320,136 @@ class RobotRiyaazProvider extends ChangeNotifier {
       case PracticeMode.selfPractice:
         _runSelfPractice();
         break;
+    }
+  }
+
+  Future<void> _runScore(
+      ScoreTimeline timeline, bool repeatAfterTeacher) async {
+    final run = Object();
+    _scoreRun = run;
+    bool active() => identical(run, _scoreRun);
+    final clock = Stopwatch();
+    final micros = 60000000 / _tempo / timeline.unit;
+    final taal = getTaal(_selectedExercise!.taalId);
+    final tempo = _tempo;
+    final previousSetup = _scoreSetup;
+    final setup = Completer<void>();
+    _scoreSetup = setup.future;
+    _currentEventIndex = -1;
+    _currentBeatIndex = -1;
+    _currentSwar = null;
+    _setSessionState(RobotSessionState.counting);
+    try {
+      await previousSetup;
+      if (!active()) return;
+      await _stopAccompaniment();
+      await _swarPlayer.setSaptak(_saptak.semitoneShift);
+      if (!active()) return;
+      final durations = <String, double>{};
+      for (final event in timeline.events) {
+        final swar = event.swar;
+        final seconds = event.duration * micros / 1000000;
+        if (swar != null && seconds > (durations[swar] ?? 0)) {
+          durations[swar] = seconds;
+        }
+      }
+      await _swarPlayer.prepareSustains(durations);
+      if (!active()) return;
+      _accompanimentRunning = true;
+      if (_tanpuraEnabled) await _tanpuraProvider.play1();
+      if (!active()) {
+        await _stopAccompaniment();
+        return;
+      }
+      if (taal != null && taal.bols != null && _tablaEnabled) {
+        await _tablaProvider.stop();
+        await _tablaProvider.setTaal(Taal(
+          name: taal.name,
+          nameHindi: taal.nameHindi ?? taal.name,
+          matras: taal.beats,
+          vibhags: taal.vibhag,
+          bols: taal.bols!,
+          theka: taal.bols!.join(' '),
+          talis: taal.taliBeats,
+          khalis: taal.khaliBeats,
+          sam: taal.samBeat,
+        ));
+        if (!active()) return;
+        _tablaProvider.setTempo(tempo);
+        await _tablaProvider.play(sessionClock: clock);
+      }
+      if (!active()) {
+        await _stopAccompaniment();
+        return;
+      }
+      clock.start();
+    } catch (error) {
+      if (active()) stopSession();
+      debugPrint('Score playback could not start: $error');
+      return;
+    } finally {
+      setup.complete();
+    }
+
+    final ticks = <int, int?>{
+      for (var tick = 0;
+          tick < timeline.entry + timeline.period;
+          tick += timeline.unit)
+        tick: null,
+      timeline.entry: null,
+      for (final event in timeline.events)
+        if (event.tick + event.duration < timeline.entry + timeline.period)
+          event.tick + event.duration: null,
+      for (final (index, event) in timeline.events.indexed) event.tick: index,
+    };
+    final ordered = ticks.keys.toList()..sort();
+    for (var pass = 0; active(); pass++) {
+      final response = repeatAfterTeacher && pass.isOdd;
+      for (final tick in ordered) {
+        if (pass > 0 && tick < timeline.entry) continue;
+        final wait = ((tick + pass * timeline.period) * micros).round() -
+            clock.elapsedMicroseconds;
+        if (wait > 0) {
+          final gate = _scoreWait = Completer<void>();
+          _scoreTimer = Timer(Duration(microseconds: wait), gate.complete);
+          await gate.future;
+          if (identical(_scoreWait, gate)) {
+            _scoreTimer = null;
+            _scoreWait = null;
+          }
+        }
+        if (!active()) return;
+        _currentBeatIndex = tick ~/ timeline.unit;
+        if (tick == timeline.entry) {
+          _currentSwar = null;
+          _currentEventIndex = -1;
+          _setSessionState(response
+              ? RobotSessionState.practice
+              : repeatAfterTeacher
+                  ? RobotSessionState.demoPhase
+                  : RobotSessionState.singAlong);
+        }
+        final index = ticks[tick];
+        if (index == null && _currentEventIndex >= 0) {
+          final previous = timeline.events[_currentEventIndex];
+          if (tick >= previous.tick + previous.duration) _currentSwar = null;
+        }
+        if (index != null) {
+          final event = timeline.events[index];
+          _currentEventIndex = index;
+          _currentSwar = _currentEvents[index];
+          if (!response && event.swar != null) {
+            final handle = await _swarPlayer.playNote(event.swar!,
+                durationSec: event.duration * micros / 1000000);
+            if (!active()) {
+              if (handle != null) _swarPlayer.stopNote(handle);
+              return;
+            }
+            _activeNoteHandle = handle;
+          }
+        }
+        notifyListeners();
+      }
     }
   }
 
@@ -353,6 +532,7 @@ class RobotRiyaazProvider extends ChangeNotifier {
   }
 
   void stopSession() {
+    _cancelScoreRun();
     final wasMode = _currentMode;
     final hadResults = _results.isNotEmpty;
 
@@ -374,6 +554,15 @@ class RobotRiyaazProvider extends ChangeNotifier {
     } else {
       _setSessionState(RobotSessionState.idle);
     }
+  }
+
+  void _cancelScoreRun() {
+    _scoreRun = null;
+    _scoreTimer?.cancel();
+    _scoreTimer = null;
+    final pending = _scoreWait;
+    _scoreWait = null;
+    if (pending != null && !pending.isCompleted) pending.complete();
   }
 
   Future<void> _playSwarSequence() async {
@@ -430,6 +619,7 @@ class RobotRiyaazProvider extends ChangeNotifier {
 
   @override
   void dispose() {
+    _cancelScoreRun();
     _beatCursorTimer?.cancel();
     super.dispose();
   }

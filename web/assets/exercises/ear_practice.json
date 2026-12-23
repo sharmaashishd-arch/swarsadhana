@@ -1,0 +1,31 @@
+{
+  "default_set": "bilawal",
+  "thaat_reference": "https://books.ebalbharati.in/pdfs/991003000006.pdf#page=45",
+  "shuddha_swars": ["Sa", "Re", "Ga", "Ma", "Pa", "Dha", "Ni"],
+  "thaats": [
+    {"id": "bilawal", "label": "Bilawal / Major", "swars": ["Sa", "Re", "Ga", "Ma", "Pa", "Dha", "Ni"]},
+    {"id": "kalyan", "label": "Kalyan", "swars": ["Sa", "Re", "Ga", "ma", "Pa", "Dha", "Ni"]},
+    {"id": "khamaj", "label": "Khamaj", "swars": ["Sa", "Re", "Ga", "Ma", "Pa", "Dha", "ni"]},
+    {"id": "bhairav", "label": "Bhairav", "swars": ["Sa", "re", "Ga", "Ma", "Pa", "dha", "Ni"]},
+    {"id": "kafi", "label": "Kafi", "swars": ["Sa", "Re", "ga", "Ma", "Pa", "Dha", "ni"]},
+    {"id": "asavari", "label": "Asavari", "swars": ["Sa", "Re", "ga", "Ma", "Pa", "dha", "ni"]},
+    {"id": "bhairavi", "label": "Bhairavi", "swars": ["Sa", "re", "ga", "Ma", "Pa", "dha", "ni"]},
+    {"id": "poorvi", "label": "Poorvi", "swars": ["Sa", "re", "Ga", "ma", "Pa", "dha", "Ni"]},
+    {"id": "marwa", "label": "Marwa", "swars": ["Sa", "re", "Ga", "ma", "Pa", "Dha", "Ni"]},
+    {"id": "todi", "label": "Todi", "swars": ["Sa", "re", "ga", "ma", "Pa", "dha", "Ni"]}
+  ],
+  "ragas": [
+    {"id": "bhupali", "label": "Bhupali", "phrases": [
+      ["Ga", "Re", "Sa", "Re", "Ga", "Pa", "Ga", "Re", "Sa"],
+      ["Ga", "Pa", "Dha", "Pa", "Ga", "Re", "Sa", "Re", "Ga"],
+      ["Pa", "Dha", "Pa", "Ga", "Pa", "Ga", "Re", "Sa"],
+      ["Ga", "Ga", "Re", "Sa", "Re", "Ga", "Pa", "Dha", "Pa"]
+    ]},
+    {"id": "durga", "label": "Durga", "phrases": [
+      ["Sa", "Re", "Ma", "Pa", "Re", "Ma", "Pa", "Dha", "Pa", "Ma", "Re", "Sa"],
+      ["Ma", "Pa", "Dha", "Pa", "Ma", "Ma", "Re", "Sa"],
+      ["Re", "Ma", "Pa", "Dha", "Ma", "Pa", "Dha", "Pa", "Ma", "Re", "Sa"],
+      ["Pa", "Ma", "Pa", "Dha", "Ma", "Re", "Sa", "Re", "Pa"]
+    ]}
+  ]
+}

@@ -1,0 +1,10 @@
+{
+  "default": "harmonium",
+  "instruments": [
+    {"id":"harmonium","label":"Harmonium","sf2":"accordion_fluidr3.sf2","web_preset":"0210","gain":1.0},
+    {"id":"sitar","label":"Sitar","sf2":"sitar_fluidr3.sf2","web_preset":"1040","gain":0.85},
+    {"id":"piano","label":"Grand Piano","sf2":"piano_fluidr3.sf2","web_preset":"0000","gain":0.85},
+    {"id":"guitar","label":"Guitar (Nylon)","sf2":"guitar_fluidr3.sf2","web_preset":"0240","gain":0.95},
+    {"id":"flute","label":"Flute","sf2":"flute_fluidr3.sf2","web_preset":"0730","gain":0.8}
+  ]
+}

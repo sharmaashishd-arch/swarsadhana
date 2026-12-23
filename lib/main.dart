@@ -55,7 +55,7 @@ void main() async {
   final audioEngine = AudioEngine();
   await audioEngine.initialize();
   
-  // Initialize the SwarPlayer (harmonium SF2 for swara demos)
+  // Initialize the SoundFont player for practice notes.
   final swarPlayer = SwarPlayer(SoLoud.instance);
   await swarPlayer.initialize();
   

@@ -88,13 +88,13 @@ class TablaProvider extends ChangeNotifier {
   // -- Bol Resolution --
 
   static const _bolMap = <String, List<String>>{
-    'dha':  ['धा', 'dha'],
+    'dha': ['धा', 'dha'],
     'dhin': ['धिं', 'धी', 'dhin', 'dhi'],
-    'tin':  ['तिं', 'tin'],
-    'na':   ['ना', 'na', 'ne'],
-    'ta':   ['ता', 'ta', 'te'],
-    'ge':   ['गे', 'घे', 'ge', 'ghe'],
-    'ke':   ['के', 'ke'],
+    'tin': ['तिं', 'tin'],
+    'na': ['ना', 'na', 'ne'],
+    'ta': ['ता', 'ta', 'te'],
+    'ge': ['गे', 'घे', 'ge', 'ghe'],
+    'ke': ['के', 'ke'],
   };
 
   String _resolveBol(String bol) {
@@ -120,19 +120,27 @@ class TablaProvider extends ChangeNotifier {
     }
   }
 
-  Future<void> play() async {
+  Stopwatch? _sessionClock;
+  int _sessionBeat = 0;
+  int _playRequest = 0;
+
+  Future<void> play({Stopwatch? sessionClock}) async {
     if (!_isEnabled || _isPlaying) return;
+    final request = ++_playRequest;
 
     try {
       await _audioEngine.initialize();
       await _loadSamples();
+      if (request != _playRequest) return;
 
       _isPlaying = true;
       _isPaused = false;
       _currentMatra = 0;
       _currentVibhag = 0;
 
-      _sequencerStopwatch = Stopwatch()..start();
+      _sessionClock = sessionClock;
+      _sessionBeat = 0;
+      _sequencerStopwatch = (sessionClock ?? Stopwatch())..start();
       _scheduleNextBeat();
 
       notifyListeners();
@@ -142,12 +150,14 @@ class TablaProvider extends ChangeNotifier {
   }
 
   Future<void> stop() async {
+    _playRequest++;
     _isPlaying = false;
     _isPaused = false;
     _sequencerTimer?.cancel();
     _sequencerTimer = null;
-    _sequencerStopwatch?.stop();
+    if (_sessionClock == null) _sequencerStopwatch?.stop();
     _sequencerStopwatch = null;
+    _sessionClock = null;
     _currentMatra = 0;
     _currentVibhag = 0;
     notifyListeners();
@@ -177,7 +187,8 @@ class TablaProvider extends ChangeNotifier {
     if (!_isPlaying || _isPaused) return;
 
     final beatDurationMs = 60000.0 / _tempo;
-    final expectedMs = _currentMatra * beatDurationMs;
+    final expectedMs =
+        (_sessionClock == null ? _currentMatra : _sessionBeat) * beatDurationMs;
     final elapsed = _sequencerStopwatch?.elapsedMilliseconds ?? 0;
     final delayMs = (expectedMs - elapsed).round().clamp(0, 60000);
 
@@ -187,6 +198,7 @@ class TablaProvider extends ChangeNotifier {
       _playCurrentBeat();
 
       _currentMatra = (_currentMatra + 1) % _currentTaal.matras;
+      _sessionBeat++;
 
       // Update vibhag
       int matraCount = 0;
@@ -200,7 +212,7 @@ class TablaProvider extends ChangeNotifier {
 
       notifyListeners();
 
-      if (_currentMatra == 0) {
+      if (_currentMatra == 0 && _sessionClock == null) {
         _sequencerStopwatch = Stopwatch()..start();
       }
       _scheduleNextBeat();

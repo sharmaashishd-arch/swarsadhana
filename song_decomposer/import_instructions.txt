@@ -1,0 +1,20 @@
+SWARSADHANA GARAGEBAND IMPORT
+
+1. Unzip this package. Start an empty project and import arrangement.mid
+   first if you want the estimated melody tracks.
+2. Add the WAV layers to separate audio tracks at the exact project origin
+   (bar 1, beat 1). They use 44.1 kHz and the same sample count and start
+   offset. Leave automatic tempo-following off for the WAV regions.
+3. For HPSS, use harmonic + percussive OR vocal_emphasis + accompaniment +
+   percussive. The vocal-emphasis layer is not an isolated vocal recording.
+4. Check the BPM, meter, and first Sam against analysis.json. A MIDI time
+   signature represents the cycle length, not its internal vibhag accents.
+   If GarageBand does not import tempo changes or section markers, use the
+   JSON timestamps and add them manually. Unmetered passages use a MIDI
+   clock for alignment, not a claim that the passage has a measured taal.
+5. Read notation.md for the clean notation. analysis.json contains exact
+   note times, ornament candidates, sections and the beat grid. The sampled
+   pitch contour is in evidence.json (start = 0, frame times = index times
+   step_seconds; null frequency means unvoiced or unknown).
+
+These are suggestions to verify by ear, especially Sa, Sam and sections.

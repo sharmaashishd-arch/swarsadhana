@@ -14,6 +14,7 @@
     <link rel="stylesheet" href="styles.css">
     <link rel="stylesheet" href="css/robot-riyaaz.css">
     <link rel="stylesheet" href="css/robot-guruji.css">
+    <link rel="stylesheet" href="css/ear-practice.css">
 </head>
 <body>
     <div id="app">
@@ -23,7 +24,7 @@
             <header class="header">
                 <h1 class="logo">SwarSadhana</h1>
                 <div class="settings-summary" id="settings-summary"></div>
-                <button class="icon-btn" onclick="showSettings()">⚙️</button>
+                <button class="icon-btn" aria-label="Practice Setup" onclick="showSettings()">⚙️</button>
             </header>
 
             <!-- Audio Status Banner -->
@@ -48,20 +49,20 @@
             </main>
 
             <!-- Sadhana / Exercises (primary home screen) -->
-            <section id="tab-robot-riyaaz">
+            <main id="tab-robot-riyaaz">
                 <div id="robot-riyaaz-content">
                     <div class="loading-placeholder">
                         <p>🕉️ Loading Exercises...</p>
                     </div>
                 </div>
-            </section>
+            </main>
 
             <!-- Practice Setup Modal -->
             <div id="practice-setup-overlay" class="settings-overlay" style="display:none">
                 <div class="settings-modal">
                     <div class="settings-header">
                         <h2>Practice Setup</h2>
-                        <button class="settings-close-btn" onclick="closePracticeSetup()">&times;</button>
+                        <button class="settings-close-btn" aria-label="Close Practice Setup" onclick="closePracticeSetup()">&times;</button>
                     </div>
                     <div class="settings-body">
                         <section class="settings-section">
@@ -98,6 +99,11 @@
                                     <span id="settings-tempo-value">90</span>
                                 </div>
                             </div>
+                            <div class="settings-row">
+                                <label for="practice-instrument">Instrument</label>
+                                <select id="practice-instrument" disabled><option>Harmonium</option></select>
+                            </div>
+                            <p id="practice-instrument-status" role="status" hidden></p>
                         </section>
 
                         <section class="settings-section">
@@ -726,13 +732,6 @@
         });
     }
 
-    // switchTab kept for E2E test compatibility
-    function switchTab(tabName) {
-        if (tabName === 'robot-riyaaz' && window.robotUI && !window.robotUI.exerciseManager?.loaded) {
-            window.robotUI.init().catch(console.error);
-        }
-    }
-    
     // Initialize
     document.addEventListener('DOMContentLoaded', () => {
         renderTaalOptions();
@@ -775,7 +774,8 @@
         if (typeof RobotRiyaazUI !== 'undefined') {
             window.robotUI = new RobotRiyaazUI();
             window.robotRiyaazUI = window.robotUI;
-            window.robotUI.init().catch(console.error);
+            window.robotUIReady = window.robotUI.init();
+            window.robotUIReady.catch(console.error);
         }
     });
     </script>
@@ -785,8 +785,12 @@
     <script src="js/webaudiofont/0210_FluidR3_GM_sf2_file.js"></script>
     
     <!-- Sadhana Scripts -->
+    <script src="js/practice-instruments.js"></script>
     <script src="js/realistic-audio-engine.js"></script>
+    <script src="js/raga-score.js"></script>
     <script src="js/robot-riyaaz.js"></script>
+    <script src="js/ear-practice.js"></script>
+    <script src="js/ear-practice-ui.js"></script>
     <script src="js/robot-riyaaz-ui.js"></script>
     <script src="js/robot-guruji.js"></script>
     

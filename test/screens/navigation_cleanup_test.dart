@@ -6,7 +6,8 @@ void main() {
     late String homeScreenSource;
 
     setUpAll(() {
-      homeScreenSource = File('lib/screens/home_screen.dart').readAsStringSync();
+      homeScreenSource =
+          File('lib/screens/home_screen.dart').readAsStringSync();
     });
 
     test('home_screen has no Instruments tab in bottom nav', () {
@@ -21,14 +22,15 @@ void main() {
           reason: 'Nav item builder should be removed');
     });
 
-    test('home_screen has no IndexedStack with two tabs', () {
+    test('home_screen has no Instruments tab builder', () {
       expect(homeScreenSource.contains('_buildInstrumentsTab'), isFalse,
           reason: 'Instruments tab builder should be removed');
     });
 
-    test('home_screen shows RobotRiyaazScreen directly', () {
+    test('home_screen opens the exercise library without top-level tabs', () {
       expect(homeScreenSource.contains('RobotRiyaazScreen'), isTrue,
-          reason: 'Exercise screen should be shown directly');
+          reason: 'The exercise library should be available');
+      expect(homeScreenSource.contains('TabBar('), isFalse);
     });
 
     test('home_screen has gear icon for settings', () {
@@ -71,9 +73,11 @@ void main() {
     });
 
     test('default BPM uses PracticeDefaults.tempo', () {
-      expect(homeScreenSource.contains('_currentTempo = PracticeDefaults.tempo'),
+      expect(
+          homeScreenSource.contains('_currentTempo = PracticeDefaults.tempo'),
           isTrue,
-          reason: 'Default tempo should use centralized PracticeDefaults.tempo');
+          reason:
+              'Default tempo should use centralized PracticeDefaults.tempo');
     });
   });
 
@@ -130,10 +134,12 @@ void main() {
     });
 
     test('default BPM uses PRACTICE_DEFAULTS.tempo in web', () {
-      expect(indexHtml.contains('globalTempo = PRACTICE_DEFAULTS.tempo'), isTrue,
+      expect(
+          indexHtml.contains('globalTempo = PRACTICE_DEFAULTS.tempo'), isTrue,
           reason: 'Default global tempo should use PRACTICE_DEFAULTS.tempo');
       expect(indexHtml.contains('value="90"'), isTrue,
-          reason: 'BPM slider default value should match centralized tempo (90)');
+          reason:
+              'BPM slider default value should match centralized tempo (90)');
     });
   });
 }

@@ -4,6 +4,7 @@ import '../core/theme/app_theme.dart';
 import '../core/audio/audio_engine.dart';
 import '../core/audio/swar_player.dart';
 import '../core/constants/music_constants.dart';
+import '../core/widgets/practice_instrument_picker.dart';
 import '../features/tanpura/providers/tanpura_provider.dart';
 import '../features/tabla/providers/tabla_provider.dart';
 import '../features/robot_riyaaz/providers/robot_riyaaz_provider.dart';
@@ -39,9 +40,7 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Column(
             children: [
               _buildTopBar(),
-              const Expanded(
-                child: RobotRiyaazScreen(),
-              ),
+              const Expanded(child: RobotRiyaazScreen()),
             ],
           ),
         ),
@@ -230,6 +229,8 @@ class _PracticeSetupContentState extends State<_PracticeSetupContent> {
         _buildSaptakRow(),
         const SizedBox(height: 16),
         _buildTempoRow(),
+        const SizedBox(height: 16),
+        const PracticeInstrumentPicker(),
         const SizedBox(height: 24),
 
         _buildSectionHeader('Tanpura'),

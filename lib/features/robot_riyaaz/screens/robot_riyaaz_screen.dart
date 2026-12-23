@@ -6,6 +6,7 @@ import '../models/exercise.dart';
 import '../models/grading.dart';
 import '../../../core/constants/music_constants.dart';
 import '../../../core/theme/app_theme.dart';
+import '../../ear_practice/ear_practice_screen.dart';
 
 /// Main Sadhana Screen - Exercise Browser
 class RobotRiyaazScreen extends StatefulWidget {
@@ -16,6 +17,10 @@ class RobotRiyaazScreen extends StatefulWidget {
 }
 
 class _RobotRiyaazScreenState extends State<RobotRiyaazScreen> {
+  static const _earPracticeCategory = 'Ear Practice';
+  bool _earPracticeOpened = false;
+  bool _earPracticeActive = false;
+
   @override
   void initState() {
     super.initState();
@@ -26,6 +31,23 @@ class _RobotRiyaazScreenState extends State<RobotRiyaazScreen> {
 
   @override
   Widget build(BuildContext context) {
+    return PopScope(
+      canPop: !_earPracticeActive,
+      onPopInvokedWithResult: (didPop, _) {
+        if (!didPop && _earPracticeActive) _closeEarPractice();
+      },
+      child: _buildLibrary(),
+    );
+  }
+
+  void _openEarPractice() => setState(() {
+        _earPracticeOpened = true;
+        _earPracticeActive = true;
+      });
+
+  void _closeEarPractice() => setState(() => _earPracticeActive = false);
+
+  Widget _buildLibrary() {
     return Consumer<RobotRiyaazProvider>(
       builder: (context, provider, child) {
         if (provider.isLoading) {
@@ -60,7 +82,19 @@ class _RobotRiyaazScreenState extends State<RobotRiyaazScreen> {
           children: [
             _buildHeader(),
             _buildCategoryTabs(provider),
-            Expanded(child: _buildExerciseList(provider)),
+            Expanded(
+              child: IndexedStack(
+                index: _earPracticeActive ? 1 : 0,
+                children: [
+                  _buildExerciseList(provider),
+                  if (_earPracticeOpened)
+                    EarPracticeScreen(
+                      embedded: true,
+                      active: _earPracticeActive,
+                    ),
+                ],
+              ),
+            ),
           ],
         );
       },
@@ -91,19 +125,31 @@ class _RobotRiyaazScreenState extends State<RobotRiyaazScreen> {
   }
 
   Widget _buildCategoryTabs(RobotRiyaazProvider provider) {
+    final categories = [...provider.categories];
+    final ragaIndex = categories.indexOf('Raga Scores');
+    categories.insert(
+        ragaIndex < 0 ? categories.length : ragaIndex + 1, _earPracticeCategory);
     return SingleChildScrollView(
       scrollDirection: Axis.horizontal,
       padding: const EdgeInsets.symmetric(horizontal: 16),
       child: Row(
-        children: provider.categories.map((category) {
-          final isSelected = category == provider.selectedCategory;
+        children: categories.map((category) {
+          final earPractice = category == _earPracticeCategory;
+          final isSelected = earPractice
+              ? _earPracticeActive
+              : !_earPracticeActive && category == provider.selectedCategory;
           return Padding(
             padding: const EdgeInsets.only(right: 8),
             child: FilterChip(
               label: Text(category),
               selected: isSelected,
               onSelected: (_) {
-                provider.setSelectedCategory(category);
+                if (earPractice) {
+                  _openEarPractice();
+                } else {
+                  if (_earPracticeActive) _closeEarPractice();
+                  provider.setSelectedCategory(category);
+                }
               },
               selectedColor: AppTheme.gold,
               checkmarkColor: Colors.black,
@@ -126,14 +172,8 @@ class _RobotRiyaazScreenState extends State<RobotRiyaazScreen> {
     );
 
     if (exercises.isEmpty) {
-      return const Center(
-        child: Text(
-          'No exercises in this category',
-          style: TextStyle(color: Colors.white60),
-        ),
-      );
+      return const Center(child: Text('No exercises in this category'));
     }
-
     return ListView.builder(
       padding: const EdgeInsets.all(16),
       itemCount: exercises.length,
@@ -299,7 +339,10 @@ class ExerciseDetailScreen extends StatelessWidget {
                 const SizedBox(height: 12),
                 _buildAccompanimentToggles(provider),
                 const SizedBox(height: 16),
-                _buildControls(context, provider),
+                if (provider.scoreTimeline != null)
+                  _buildScoreTempo(provider)
+                else
+                  _buildControls(context, provider),
                 const SizedBox(height: 24),
                 _buildStartButton(context, provider),
               ],
@@ -311,6 +354,32 @@ class ExerciseDetailScreen extends StatelessWidget {
   }
 
   Widget _buildSwarDisplay(Exercise exercise, RobotRiyaazProvider provider) {
+    final timeline = provider.scoreTimeline;
+    if (timeline != null) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          for (final scope in exercise.score!.scopes.values)
+            if (timeline.events.any((event) => event.scopeId == scope.id))
+              _buildSwarLine(
+                  scope.label,
+                  [
+                    for (final event in timeline.events
+                        .where((event) => event.scopeId == scope.id))
+                      [
+                        provider.getSwarInfo(event.swar ?? '')?.hindi ??
+                            event.swar ??
+                            '-',
+                        if (event.duration != timeline.unit)
+                          '${event.duration / timeline.unit}',
+                        if (event.lyric != null) event.lyric!,
+                      ].join(' '),
+                  ],
+                  provider,
+                  notation: true),
+        ],
+      );
+    }
     return Container(
       padding: const EdgeInsets.all(16),
       decoration: BoxDecoration(
@@ -488,8 +557,9 @@ class ExerciseDetailScreen extends StatelessWidget {
   Widget _buildSwarLine(
     String label,
     List<String> swars,
-    RobotRiyaazProvider provider,
-  ) {
+    RobotRiyaazProvider provider, {
+    bool notation = false,
+  }) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -505,7 +575,9 @@ class ExerciseDetailScreen extends StatelessWidget {
             final info = provider.getSwarInfo(swar);
             final isRest = swar == '-';
             return Container(
-              width: 36,
+              width: notation ? null : 36,
+              padding:
+                  notation ? const EdgeInsets.symmetric(horizontal: 8) : null,
               height: 36,
               alignment: Alignment.center,
               decoration: BoxDecoration(
@@ -749,17 +821,24 @@ class ExerciseDetailScreen extends StatelessWidget {
 
   Widget _buildModeSelector(RobotRiyaazProvider provider) {
     return SegmentedButton<PracticeMode>(
-      segments: const [
-        ButtonSegment(
+      segments: [
+        const ButtonSegment(
           value: PracticeMode.singAlong,
           label: Text('Sing Along'),
           icon: Icon(Icons.music_note),
         ),
-        ButtonSegment(
-          value: PracticeMode.selfPractice,
-          label: Text('Self Practice'),
-          icon: Icon(Icons.headphones),
-        ),
+        if (provider.scoreTimeline != null)
+          const ButtonSegment(
+            value: PracticeMode.guidedPractice,
+            label: Text('Repeat After Teacher'),
+            icon: Icon(Icons.record_voice_over),
+          )
+        else
+          const ButtonSegment(
+            value: PracticeMode.selfPractice,
+            label: Text('Self Practice'),
+            icon: Icon(Icons.headphones),
+          ),
       ],
       selected: {provider.currentMode},
       onSelectionChanged: (s) => provider.setMode(s.first),
@@ -780,13 +859,31 @@ class ExerciseDetailScreen extends StatelessWidget {
     );
   }
 
+  Widget _buildScoreTempo(RobotRiyaazProvider provider) {
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Text('Tempo · ${provider.tempo} BPM'),
+        Slider(
+          value: provider.tempo.toDouble(),
+          min: PracticeDefaults.minTempo.toDouble(),
+          max: PracticeDefaults.maxTempo.toDouble(),
+          label: '${provider.tempo} BPM',
+          onChanged: (value) => provider.setTempo(value.round()),
+        ),
+      ],
+    );
+  }
+
   Widget _buildStartButton(BuildContext context, RobotRiyaazProvider provider) {
     final modeLabels = {
       PracticeMode.singAlong: 'Start Sing Along',
+      PracticeMode.guidedPractice: 'Start Repeat After Teacher',
       PracticeMode.selfPractice: 'Start Self Practice',
     };
     final modeIcons = {
       PracticeMode.singAlong: Icons.music_note,
+      PracticeMode.guidedPractice: Icons.record_voice_over,
       PracticeMode.selfPractice: Icons.headphones,
     };
 
@@ -870,7 +967,12 @@ class _RobotSessionScreenState extends State<RobotSessionScreen> {
 
         if (provider.currentEvents.isNotEmpty) {
           WidgetsBinding.instance.addPostFrameCallback((_) {
-            if (widget.mode == PracticeMode.selfPractice) {
+            if (!mounted) return;
+            if (provider.scoreTimeline != null) {
+              _scrollToBeatColumn(
+                  provider.currentBeatIndex * provider.scoreColumnsWidth,
+                  provider.scoreColumnsWidth);
+            } else if (widget.mode == PracticeMode.selfPractice) {
               _scrollToBeatColumn(
                 provider.currentBeatIndex * provider.subdivision,
                 provider.subdivision,
@@ -884,31 +986,46 @@ class _RobotSessionScreenState extends State<RobotSessionScreen> {
           });
         }
 
-        return Scaffold(
-          backgroundColor: AppTheme.primaryDark,
-          appBar: AppBar(
-            backgroundColor: AppTheme.surfaceMedium,
-            title: Text(
-              provider.selectedExercise?.title ?? 'Session',
-              style: const TextStyle(color: Colors.white, fontSize: 16),
-            ),
-            actions: [
-              TextButton(
-                onPressed: () {
-                  provider.stopSession();
-                  Navigator.popUntil(context, (route) => route.isFirst);
-                },
-                child: const Text('Stop', style: TextStyle(color: Colors.red)),
+        final isScore = provider.scoreTimeline != null;
+        return PopScope(
+          onPopInvokedWithResult: (popped, _) {
+            if (popped &&
+                isScore &&
+                provider.sessionState != RobotSessionState.idle) {
+              provider.stopSession();
+            }
+          },
+          child: Scaffold(
+            backgroundColor: AppTheme.primaryDark,
+            appBar: AppBar(
+              backgroundColor: AppTheme.surfaceMedium,
+              title: Text(
+                provider.selectedExercise?.title ?? 'Session',
+                style: const TextStyle(color: Colors.white, fontSize: 16),
               ),
-            ],
-          ),
-          body: Column(
-            children: [
-              _buildSessionStatus(provider),
-              _buildSessionSpeedSelector(provider),
-              _buildDualStrip(provider),
-              Expanded(child: _buildCurrentSwar(provider)),
-            ],
+              actions: [
+                TextButton(
+                  onPressed: () {
+                    provider.stopSession();
+                    if (isScore) {
+                      Navigator.pop(context);
+                    } else {
+                      Navigator.popUntil(context, (route) => route.isFirst);
+                    }
+                  },
+                  child:
+                      const Text('Stop', style: TextStyle(color: Colors.red)),
+                ),
+              ],
+            ),
+            body: Column(
+              children: [
+                _buildSessionStatus(provider),
+                if (!isScore) _buildSessionSpeedSelector(provider),
+                _buildDualStrip(provider),
+                Expanded(child: _buildCurrentSwar(provider)),
+              ],
+            ),
           ),
         );
       },
@@ -921,20 +1038,26 @@ class _RobotSessionScreenState extends State<RobotSessionScreen> {
 
     final currentIdx = provider.currentEventIndex;
     final exercise = provider.selectedExercise;
-    final subdivision = provider.subdivision;
+    final timeline = provider.scoreTimeline;
+    final subdivision =
+        timeline == null ? provider.subdivision : provider.scoreColumnsWidth;
     final taal = provider.getTaal(exercise?.taalId);
     final totalTaalBeats = taal?.beats ?? 16;
-    final totalBeatColumns =
-        events.isEmpty ? 1 : ((events.length + subdivision - 1) ~/ subdivision);
+    final totalBeatColumns = timeline != null
+        ? (timeline.entry + timeline.period + timeline.unit - 1) ~/
+            timeline.unit
+        : ((events.length + subdivision - 1) ~/ subdivision);
 
     final isPlaying = provider.sessionState == RobotSessionState.singAlong ||
         provider.sessionState == RobotSessionState.demoPhase ||
         provider.sessionState == RobotSessionState.practice;
-    final currentBeatCol = isPlaying
-        ? (provider.currentMode == PracticeMode.selfPractice
-            ? provider.currentBeatIndex
-            : currentIdx ~/ subdivision)
-        : -1;
+    final currentBeatCol = timeline != null
+        ? provider.currentBeatIndex
+        : isPlaying
+            ? (provider.currentMode == PracticeMode.selfPractice
+                ? provider.currentBeatIndex
+                : currentIdx ~/ subdivision)
+            : -1;
 
     return Container(
       margin: const EdgeInsets.symmetric(horizontal: 8),
@@ -1044,7 +1167,8 @@ class _RobotSessionScreenState extends State<RobotSessionScreen> {
   ) {
     final taalBeatIdx = beatCol % totalTaalBeats;
     final beatNum = taalBeatIdx + 1;
-    final isSam = beatNum == 1;
+    final isSam = (provider.scoreTimeline == null || taal != null) &&
+        beatNum == (taal?.samBeat ?? 1);
     final isTali = !isSam && (taal?.taliBeats.contains(beatNum) ?? false);
     final isKhali = taal?.khaliBeats.contains(beatNum) ?? false;
     final isCurrentBeat = beatCol == currentBeatCol;
@@ -1068,15 +1192,21 @@ class _RobotSessionScreenState extends State<RobotSessionScreen> {
     }
 
     final subcells = <Widget>[];
+    final indices = provider.scoreColumns[beatCol];
     for (var s = 0; s < subdivision; s++) {
-      final eventIdx = beatCol * subdivision + s;
-      final hasEvent = eventIdx < events.length;
+      final eventIdx = provider.scoreTimeline == null
+          ? beatCol * subdivision + s
+          : (indices != null && s < indices.length ? indices[s] : -1);
+      final hasEvent = eventIdx >= 0 && eventIdx < events.length;
       final info =
           hasEvent ? provider.getSwarInfo(events[eventIdx].swar) : null;
       final label = hasEvent ? (info?.hindi ?? events[eventIdx].swar) : '-';
 
-      final isActive = isPlaying && eventIdx == currentSwarIdx;
-      final isDone = isPlaying && eventIdx < currentSwarIdx;
+      final isActive = hasEvent &&
+          isPlaying &&
+          eventIdx == currentSwarIdx &&
+          (provider.scoreTimeline == null || provider.currentSwar != null);
+      final isDone = hasEvent && isPlaying && eventIdx < currentSwarIdx;
       final isEmpty = !hasEvent;
 
       subcells.add(

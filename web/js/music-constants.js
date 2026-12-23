@@ -5,24 +5,28 @@
  * MIDI helpers, and note articulation parameters.
  */
 
-const SWAR_RATIOS = Object.freeze({
-    'Sa': 1, 'Sa.': 0.5, '.Sa': 2,
+function withOctaves(notes, octaveRatio, combine) {
+    return Object.freeze(Object.fromEntries(Object.entries(notes).flatMap(([swar, value]) => [
+        [swar, value], ['.' + swar, combine(value, octaveRatio)],
+        [swar + '.', combine(value, -octaveRatio)],
+    ])));
+}
+
+const SWAR_RATIOS = withOctaves({
+    'Sa': 1,
     're': 256/243, 'Re': 9/8,
     'ga': 32/27,  'Ga': 5/4,
     'Ma': 4/3,    'ma': 45/32,
     'Pa': 3/2,
     'dha': 128/81, 'Dha': 5/3,
     'ni': 16/9,    'Ni': 15/8,
-    '.Re': 9/4, '.Ga': 5/2, '.Ma': 8/3,
-    '.Pa': 3, '.Dha': 10/3, '.Ni': 15/4,
-});
+}, 1, (ratio, octaves) => ratio * 2 ** octaves);
 
-const SWAR_SEMITONES = Object.freeze({
-    'Sa.': -12, 'Sa': 0, 're': 1, 'Re': 2, 'ga': 3, 'Ga': 4,
+const SWAR_SEMITONES = withOctaves({
+    'Sa': 0, 're': 1, 'Re': 2, 'ga': 3, 'Ga': 4,
     'Ma': 5, 'ma': 6, 'Pa': 7, 'dha': 8, 'Dha': 9, 'ni': 10,
-    'Ni': 11, '.Sa': 12, '.Re': 14, '.Ga': 16, '.Ma': 17,
-    '.Pa': 19, '.Dha': 21, '.Ni': 23,
-});
+    'Ni': 11,
+}, 12, (offset, octave) => offset + octave);
 
 const SWAR_LIST = Object.freeze([
     'Sa', 're', 'Re', 'ga', 'Ga', 'Ma', 'ma', 'Pa', 'dha', 'Dha', 'ni', 'Ni',

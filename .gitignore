@@ -73,3 +73,8 @@ web/test-results/
 
 # Android build
 /android/build/
+
+# Python audio analysis
+__pycache__/
+.pytest_cache/
+/.venv/

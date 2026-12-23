@@ -186,8 +186,10 @@ class RealisticTanpuraEngine {
     
     async start() {
         if (this.isPlaying) return;
+        const request = this.startRequest = {};
         
         await this.engine.init();
+        if (this.startRequest !== request) return;
         
         this.outputGain = this.engine.ctx.createGain();
         this.outputGain.gain.value = this.volume;
@@ -197,12 +199,14 @@ class RealisticTanpuraEngine {
         
         try {
             const url = this._getAssetUrl();
-            this.currentBuffer = await this._loadBuffer(url);
+            const buffer = await this._loadBuffer(url);
+            if (this.startRequest !== request) return;
+            this.currentBuffer = buffer;
             this._startPlayback();
             console.log('Tanpura started (sample):', url);
         } catch (e) {
             console.error('Failed to load tanpura drone:', e);
-            this.isPlaying = false;
+            if (this.startRequest === request) this.stop();
         }
     }
     
@@ -228,19 +232,20 @@ class RealisticTanpuraEngine {
     }
     
     stop() {
+        this.startRequest = null;
         this.isPlaying = false;
         
-        if (this.outputGain) {
+        const gain = this.outputGain;
+        const source = this.currentSource;
+        this.currentSource = null;
+        this.outputGain = null;
+        if (gain) {
             const ctx = this.engine.ctx;
-            this.outputGain.gain.setTargetAtTime(0, ctx.currentTime, 0.3);
+            gain.gain.setTargetAtTime(0, ctx.currentTime, 0.12);
             setTimeout(() => {
-                this._stopSource();
-                if (this.outputGain) {
-                    this.outputGain.gain.value = this.volume;
-                }
-            }, 1000);
-        } else {
-            this._stopSource();
+                source?.stop();
+                gain.disconnect();
+            }, 500);
         }
     }
     
@@ -377,8 +382,10 @@ class RealisticTablaEngine {
     async start(taal) {
         if (this.isPlaying) return;
 
+        const request = this.startRequest = {};
         await this.engine.init();
         await this._loadSamples();
+        if (this.startRequest !== request) return;
 
         this.currentTaal = taal;
         this.currentMatra = 0;
@@ -388,18 +395,23 @@ class RealisticTablaEngine {
         this.outputGain.connect(this.engine.dryGain);
 
         this.isPlaying = true;
-        this.nextBeatTime = this.engine.ctx.currentTime;
+        const origin = this.engine.ctx.currentTime;
+        this.nextBeatTime = origin;
         this._scheduleLoop();
 
         console.log('🥁 TablaKit started:', taal.name);
+        return origin;
     }
 
     stop() {
+        this.startRequest = null;
         this.isPlaying = false;
         if (this.intervalId) {
             clearInterval(this.intervalId);
             this.intervalId = null;
         }
+        this.outputGain?.disconnect();
+        this.outputGain = null;
         this.currentMatra = 0;
     }
 
@@ -539,7 +551,7 @@ class RealisticSwarSynth {
         if (typeof WebAudioFontPlayer !== 'undefined') {
             this.player = new WebAudioFontPlayer();
             this.player.afterTime = 0.15;
-            if (typeof _tone_0210_FluidR3_GM_sf2_file !== 'undefined') {
+            if (!this.engine.practiceVoices?.preset && typeof _tone_0210_FluidR3_GM_sf2_file !== 'undefined') {
                 this.preset = _tone_0210_FluidR3_GM_sf2_file;
                 this.player.adjustPreset(this.engine.ctx, this.preset);
             }
@@ -561,6 +573,10 @@ class RealisticSwarSynth {
         this._activeOsc = null;
     }
 
+    stopNote() {
+        if (this.engine.ctx) this._cancelActiveNote(this.engine.ctx.currentTime);
+    }
+
     playSwar(swarName, duration = 0.5, startTime = null) {
         if (!this.engine.ctx) return null;
         if (!swarName || swarName === '-') return null;
@@ -573,9 +589,11 @@ class RealisticSwarSynth {
 
         this._cancelActiveNote(now);
         
-        if (this.player && this.preset) {
+        const voice = this.engine.practiceVoices;
+        const preset = voice?.preset ?? this.preset;
+        if (this.player && preset) {
             const envelope = this.player.queueWaveTable(
-                ctx, this.outputGain, this.preset, now, midiNote, duration, this.volume
+                ctx, this.outputGain, preset, now, midiNote, duration, this.volume * (voice?.current?.gain ?? 1)
             );
             this._activeEnvelope = envelope;
             return { envelope, stopTime: now + duration };
@@ -587,11 +605,13 @@ class RealisticSwarSynth {
         
         const osc = ctx.createOscillator();
         const gain = ctx.createGain();
+        const attack = Math.min(NOTE_ARTICULATION.ATTACK_SEC, duration / 3);
+        const release = Math.min(NOTE_ARTICULATION.RELEASE_SEC, duration / 3);
         osc.type = 'triangle';
         osc.frequency.value = freq;
         gain.gain.setValueAtTime(0, now);
-        gain.gain.linearRampToValueAtTime(this.volume * 0.3, now + NOTE_ARTICULATION.ATTACK_SEC);
-        gain.gain.setValueAtTime(this.volume * 0.3, now + duration - NOTE_ARTICULATION.RELEASE_SEC);
+        gain.gain.linearRampToValueAtTime(this.volume * 0.3, now + attack);
+        gain.gain.setValueAtTime(this.volume * 0.3, now + duration - release);
         gain.gain.linearRampToValueAtTime(0, now + duration);
         osc.connect(gain);
         gain.connect(this.outputGain);

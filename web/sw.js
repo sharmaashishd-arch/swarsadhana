@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'swarsadhana-v1';
+const CACHE_VERSION = 'swarsadhana-v9';
 const AUDIO_CACHE = 'swarsadhana-audio-v1';
 const FONT_CACHE = 'swarsadhana-fonts-v1';
 
@@ -8,16 +8,29 @@ const PRECACHE_URLS = [
   '/styles.css',
   '/css/robot-riyaaz.css',
   '/css/robot-guruji.css',
+  '/css/ear-practice.css',
   '/js/practice-defaults.js',
   '/js/music-constants.js',
   '/js/taal-definitions.js',
   '/js/webaudiofont/WebAudioFontPlayer.js',
   '/js/webaudiofont/0210_FluidR3_GM_sf2_file.js',
+  '/js/webaudiofont/0000_FluidR3_GM_sf2_file.js',
+  '/js/webaudiofont/0240_FluidR3_GM_sf2_file.js',
+  '/js/webaudiofont/0730_FluidR3_GM_sf2_file.js',
+  '/js/webaudiofont/1040_FluidR3_GM_sf2_file.js',
+  '/js/practice-instruments.js',
+  '/assets/soundfonts/instruments.json',
+  '/assets/soundfonts/Licenses.txt',
   '/js/realistic-audio-engine.js',
   '/js/robot-riyaaz.js',
+  '/js/raga-score.js',
   '/js/robot-riyaaz-ui.js',
+  '/js/ear-practice.js',
+  '/js/ear-practice-ui.js',
   '/js/robot-guruji.js',
   '/assets/exercises/hindustani_class1.json',
+  '/assets/exercises/raga_scores.json',
+  '/assets/exercises/ear_practice.json',
   '/manifest.json',
   '/favicon.png',
   '/icons/icon-192.png',

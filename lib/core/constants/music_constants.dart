@@ -6,6 +6,19 @@ library music_constants;
 
 import 'dart:math' as math;
 
+const _middleSwarOffsets = {
+  'Sa': 0, 're': 1, 'Re': 2, 'ga': 3, 'Ga': 4, 'Ma': 5,
+  'ma': 6, 'Pa': 7, 'dha': 8, 'Dha': 9, 'ni': 10, 'Ni': 11,
+};
+
+final swarSemitoneOffsets = Map<String, int>.unmodifiable({
+  for (final entry in _middleSwarOffsets.entries) ...{
+    entry.key: entry.value,
+    '.${entry.key}': entry.value + 12,
+    '${entry.key}.': entry.value - 12,
+  },
+});
+
 // ============================================
 // SWARAS (Notes)
 // ============================================

@@ -1,0 +1,121 @@
+.ear-practice {
+    width: min(100%, 65rem);
+    margin-inline: auto;
+    padding-block: .75rem 2rem;
+    letter-spacing: 0;
+}
+
+.ear-practice h2 { color: var(--gold); font-size: 1.5rem; margin-bottom: 1rem; }
+.ear-practice h3 { font-size: 1.08rem; font-weight: 650; }
+.ear-workspace { display: grid; gap: 1rem; }
+.ear-round, .ear-settings { min-width: 0; }
+.ear-settings { border-top: 1px solid var(--surface-light); border-bottom: 1px solid var(--surface-light); }
+.ear-settings summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: .35rem .6rem;
+    align-items: center;
+    padding: .7rem 0;
+    cursor: pointer;
+    font-size: .9rem;
+}
+.ear-settings summary::after { content: '+'; grid-column: 2; grid-row: 1 / span 2; font-size: 1.25rem; color: var(--gold); }
+.ear-settings[open] summary::after { content: '−'; }
+.ear-settings summary small { grid-column: 1; color: var(--text-secondary); }
+.ear-settings[open] summary small { display: none; }
+.ear-settings-body { display: grid; gap: .75rem; padding-bottom: .9rem; }
+.ear-settings-body label { display: grid; gap: .3rem; font-size: .875rem; }
+.ear-settings-body .ear-drone { display: flex; align-items: center; justify-content: space-between; }
+.ear-drone input { accent-color: var(--gold); width: 1.1rem; height: 1.1rem; }
+.ear-pool, [data-ear="instrument-status"] { color: var(--text-secondary); font-size: .8rem; }
+.ear-settings fieldset { border: 0; min-inline-size: 0; }
+.ear-settings legend { margin-bottom: .35rem; font-size: .875rem; }
+.ear-lengths { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: .35rem; }
+
+.ear-listen {
+    padding: 1rem;
+    background: var(--surface-dark);
+    border: 1px solid var(--surface-light);
+    border-radius: 8px;
+}
+.ear-answer { padding-top: 1rem; }
+.ear-row, .ear-actions, .ear-edits {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: .5rem;
+}
+.ear-row { justify-content: space-between; }
+.ear-row > span { color: var(--text-secondary); font-size: .875rem; }
+.ear-pulse { display: grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: .35rem; margin: 1.15rem 0; }
+.ear-pulse span { height: 5px; border-radius: 3px; background: var(--surface-light); }
+.ear-pulse .played { background: var(--gold); }
+.ear-slots, .ear-keypad {
+    display: grid;
+    gap: .4rem;
+    margin-top: .65rem;
+}
+.ear-slots { grid-template-columns: repeat(8, minmax(0, 1fr)); }
+.ear-keypad { grid-template-columns: repeat(7, minmax(0, 1fr)); }
+.ear-slot {
+    display: grid;
+    place-items: center;
+    min-height: 2.65rem;
+    padding: .15rem;
+    border: 1px dashed var(--text-muted);
+    border-radius: 6px;
+    color: var(--text-primary);
+    font-size: .85rem;
+}
+.ear-slot.correct {
+    background: color-mix(in srgb, var(--success) 18%, var(--surface-dark));
+    border-color: var(--success);
+    border-style: solid;
+}
+.ear-slot.incorrect {
+    background: color-mix(in srgb, var(--error) 18%, var(--surface-dark));
+    border-color: var(--error);
+    border-style: solid;
+}
+.ear-practice button, .ear-practice select {
+    min-height: 44px;
+    border: 1px solid var(--surface-light);
+    border-radius: 6px;
+    padding: .35rem .65rem;
+    background: var(--surface-medium);
+    color: var(--text-primary);
+    font: inherit;
+    font-size: .875rem;
+}
+.ear-practice button { cursor: pointer; }
+.ear-practice button:hover:not(:disabled) { border-color: var(--gold); }
+.ear-practice button:disabled { color: var(--text-secondary); background: var(--surface-dark); cursor: default; }
+.ear-practice .ear-primary:not(:disabled), .ear-practice button[aria-pressed="true"] {
+    background: var(--gold);
+    color: var(--primary-dark);
+    border-color: var(--gold);
+    font-weight: 650;
+}
+.ear-practice [data-ear="play"] { min-width: 10rem; }
+.ear-practice .ear-keypad button, .ear-practice .ear-lengths button { padding-inline: .15rem; }
+.ear-practice .ear-keypad button { min-height: 52px; }
+.ear-keypad small { display: block; font-size: .75rem; color: var(--text-secondary); }
+.ear-edits button { min-width: 44px; border-color: transparent; background: none; }
+.ear-feedback { min-height: 1.4rem; margin: .5rem 0; color: var(--gold-light); overflow-wrap: anywhere; }
+.ear-submit { padding-top: .65rem; border-top: 1px solid var(--surface-light); }
+.ear-practice :focus-visible { outline: 2px solid var(--gold-light); outline-offset: 2px; }
+
+@media (min-width: 760px) {
+    .ear-workspace { grid-template-columns: minmax(0, 1fr) 15rem; gap: 1.5rem; align-items: start; }
+    .ear-round { grid-column: 1; grid-row: 1; }
+    .ear-settings { grid-column: 2; grid-row: 1; border: 0; border-left: 1px solid var(--surface-light); padding-left: 1.2rem; }
+    .ear-settings summary { padding-top: 0; }
+    .ear-lengths { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .ear-listen { padding: 1.25rem; }
+}
+
+@media (max-width: 459px) {
+    .ear-lengths { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .ear-slots { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .ear-keypad { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+}
