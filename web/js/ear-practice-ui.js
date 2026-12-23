@@ -14,7 +14,7 @@ class EarPracticeUI {
         this.container = container;
         container.innerHTML = '<div class="ear-practice"><p role="status">Loading ear practice…</p></div>';
         try {
-            const response = await fetch('/assets/exercises/ear_practice.json');
+            const response = await fetch('assets/exercises/ear_practice.json');
             if (!response.ok) throw new Error('Content unavailable');
             const catalog = new EarPracticeCatalog(await response.json());
             if (this.host.earPractice !== this) return;

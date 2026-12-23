@@ -1,45 +1,48 @@
-const CACHE_VERSION = 'swarsadhana-v9';
+const CACHE_VERSION = 'swarsadhana-v10';
 const AUDIO_CACHE = 'swarsadhana-audio-v1';
 const FONT_CACHE = 'swarsadhana-fonts-v1';
+const scope = new URL(self.registration.scope);
 
 const PRECACHE_URLS = [
-  '/',
-  '/index.html',
-  '/styles.css',
-  '/css/robot-riyaaz.css',
-  '/css/robot-guruji.css',
-  '/css/ear-practice.css',
-  '/js/practice-defaults.js',
-  '/js/music-constants.js',
-  '/js/taal-definitions.js',
-  '/js/webaudiofont/WebAudioFontPlayer.js',
-  '/js/webaudiofont/0210_FluidR3_GM_sf2_file.js',
-  '/js/webaudiofont/0000_FluidR3_GM_sf2_file.js',
-  '/js/webaudiofont/0240_FluidR3_GM_sf2_file.js',
-  '/js/webaudiofont/0730_FluidR3_GM_sf2_file.js',
-  '/js/webaudiofont/1040_FluidR3_GM_sf2_file.js',
-  '/js/practice-instruments.js',
-  '/assets/soundfonts/instruments.json',
-  '/assets/soundfonts/Licenses.txt',
-  '/js/realistic-audio-engine.js',
-  '/js/robot-riyaaz.js',
-  '/js/raga-score.js',
-  '/js/robot-riyaaz-ui.js',
-  '/js/ear-practice.js',
-  '/js/ear-practice-ui.js',
-  '/js/robot-guruji.js',
-  '/assets/exercises/hindustani_class1.json',
-  '/assets/exercises/raga_scores.json',
-  '/assets/exercises/ear_practice.json',
-  '/manifest.json',
-  '/favicon.png',
-  '/icons/icon-192.png',
-  '/icons/icon-512.png',
+  './',
+  'index.html',
+  'styles.css',
+  'css/robot-riyaaz.css',
+  'css/robot-guruji.css',
+  'css/ear-practice.css',
+  'js/practice-defaults.js',
+  'js/music-constants.js',
+  'js/taal-definitions.js',
+  'js/webaudiofont/WebAudioFontPlayer.js',
+  'js/webaudiofont/0210_FluidR3_GM_sf2_file.js',
+  'js/webaudiofont/0000_FluidR3_GM_sf2_file.js',
+  'js/webaudiofont/0240_FluidR3_GM_sf2_file.js',
+  'js/webaudiofont/0730_FluidR3_GM_sf2_file.js',
+  'js/webaudiofont/1040_FluidR3_GM_sf2_file.js',
+  'js/practice-instruments.js',
+  'assets/soundfonts/instruments.json',
+  'assets/soundfonts/Licenses.txt',
+  'js/realistic-audio-engine.js',
+  'js/robot-riyaaz.js',
+  'js/raga-score.js',
+  'js/robot-riyaaz-ui.js',
+  'js/ear-practice.js',
+  'js/ear-practice-ui.js',
+  'js/robot-guruji.js',
+  'assets/exercises/hindustani_class1.json',
+  'assets/exercises/raga_scores.json',
+  'assets/exercises/ear_practice.json',
+  'manifest.json',
+  'favicon.png',
+  'icons/icon-192.png',
+  'icons/icon-512.png',
 ];
 
 self.addEventListener('install', (event) => {
   event.waitUntil(
-    caches.open(CACHE_VERSION).then((cache) => cache.addAll(PRECACHE_URLS))
+    caches.open(CACHE_VERSION).then((cache) => cache.addAll(
+      PRECACHE_URLS.map(path => new Request(new URL(path, scope), { cache: 'reload' }))
+    ))
   );
   self.skipWaiting();
 });
@@ -50,7 +53,7 @@ self.addEventListener('activate', (event) => {
     caches.keys().then((names) =>
       Promise.all(
         names
-          .filter((name) => !keepCaches.has(name))
+          .filter((name) => name.startsWith('swarsadhana-') && !keepCaches.has(name))
           .map((name) => caches.delete(name))
       )
     )
@@ -61,7 +64,9 @@ self.addEventListener('activate', (event) => {
 self.addEventListener('fetch', (event) => {
   const url = new URL(event.request.url);
 
-  if (url.pathname.startsWith('/assets/audio/')) {
+  if (event.request.method !== 'GET') return;
+
+  if (url.origin === scope.origin && url.pathname.startsWith(scope.pathname + 'assets/audio/')) {
     event.respondWith(cacheFirstAudio(event.request));
     return;
   }
@@ -72,17 +77,19 @@ self.addEventListener('fetch', (event) => {
     return;
   }
 
-  event.respondWith(cacheFirstShell(event.request));
+  if (url.origin === scope.origin && url.pathname.startsWith(scope.pathname)) {
+    event.respondWith(cacheFirstShell(event.request));
+  }
 });
 
 async function cacheFirstShell(request) {
-  const cached = await caches.match(request);
+  const cache = await caches.open(CACHE_VERSION);
+  const cached = await cache.match(request);
   if (cached) return cached;
   try {
     const response = await fetch(request);
     if (response.ok) {
-      const cache = await caches.open(CACHE_VERSION);
-      cache.put(request, response.clone());
+      await cache.put(request, response.clone());
     }
     return response;
   } catch {

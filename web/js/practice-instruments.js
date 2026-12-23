@@ -8,7 +8,7 @@ class PracticeInstruments extends EventTarget {
     }
 
     async init() {
-        const response = await fetch('/assets/soundfonts/instruments.json');
+        const response = await fetch('assets/soundfonts/instruments.json');
         if (!response.ok) throw new Error('Instrument catalog unavailable');
         const catalog = await response.json();
         this.choices = catalog.instruments;

@@ -25,7 +25,7 @@ class ExerciseManager {
         this.loaded = false;
     }
     
-    async loadExercises(jsonPath = '/assets/exercises/hindustani_class1.json') {
+    async loadExercises(jsonPath = 'assets/exercises/hindustani_class1.json') {
         try {
             const response = await fetch(jsonPath);
             const data = await response.json();
@@ -36,8 +36,8 @@ class ExerciseManager {
             this.categories = data.categories || [];
             this.defaultSettings = data.default_settings || {};
             this.accompanimentDefaults = data.accompaniment_defaults || {};
-            if (jsonPath === '/assets/exercises/hindustani_class1.json') {
-                const response = await fetch('/assets/exercises/raga_scores.json');
+            if (jsonPath === 'assets/exercises/hindustani_class1.json') {
+                const response = await fetch('assets/exercises/raga_scores.json');
                 if (!response.ok) throw new Error('Could not load raga scores');
                 const pack = await response.json();
                 if (pack.version !== 1) throw new Error('Unsupported raga score version');

@@ -1,0 +1,38 @@
+name: Deploy web to GitHub Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'web/**'
+      - '.github/workflows/deploy-github-pages.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Stage the static app
+        run: |
+          mkdir -p "$RUNNER_TEMP/pages"
+          cp -R web/{assets,css,icons,js,index.html,styles.css,manifest.json,favicon.png} "$RUNNER_TEMP/pages/"
+          sed "s/^const CACHE_VERSION = .*/const CACHE_VERSION = 'swarsadhana-${GITHUB_SHA}';/" web/sw.js > "$RUNNER_TEMP/pages/sw.js"
+      - uses: actions/upload-pages-artifact@v4
+        with:
+          path: ${{ runner.temp }}/pages
+      - uses: actions/deploy-pages@v4
+        id: deployment
