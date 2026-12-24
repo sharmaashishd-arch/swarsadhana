@@ -29,7 +29,7 @@ jobs:
       - name: Stage the static app
         run: |
           mkdir -p "$RUNNER_TEMP/pages"
-          cp -R web/{assets,css,icons,js,index.html,styles.css,manifest.json,favicon.png} "$RUNNER_TEMP/pages/"
+          cp -R web/{assets,css,icons,js,index.html,decomposer.html,styles.css,manifest.json,favicon.png} "$RUNNER_TEMP/pages/"
           sed "s/^const CACHE_VERSION = .*/const CACHE_VERSION = 'swarsadhana-${GITHUB_SHA}';/" web/sw.js > "$RUNNER_TEMP/pages/sw.js"
       - uses: actions/upload-pages-artifact@v4
         with:

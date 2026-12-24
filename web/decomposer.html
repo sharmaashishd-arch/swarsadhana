@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="en">
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Song Decomposer | SwarSadhana</title>
+    <link rel="icon" href="favicon.png">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="css/song-decomposer.css">
+    <script defer src="js/taal-definitions.js"></script>
+    <script defer src="js/music-constants.js"></script>
+    <script defer src="js/song-decomposer.js"></script>
+    <script defer src="js/song-decomposer-ui.js"></script>
+</head>
+<body>
+    <header class="header">
+        <a class="logo" href="./">SwarSadhana</a>
+        <a class="score-back" href="./">Exercise Library</a>
+    </header>
+    <main class="score-workspace">
+        <h1>Song Decomposer</h1>
+        <form id="recording-form" class="score-inputs">
+            <label class="score-field">Recording
+                <input id="recording" type="file" accept=".wav,.mp3,.m4a,.flac,.ogg,.aac,audio/*" required>
+            </label>
+            <div class="score-field">
+                <label for="excerpt">Analyze</label>
+                <select id="excerpt">
+                    <option value="60">First minute</option>
+                    <option value="180">First 3 minutes</option>
+                    <option value="360">Up to 6 minutes</option>
+                </select>
+            </div>
+            <div class="score-actions">
+                <button id="analyze" type="submit" class="score-primary">Analyze recording</button>
+                <button id="cancel" type="button" hidden>Cancel</button>
+            </div>
+        </form>
+        <p id="analysis-status" role="status"></p>
+        <progress id="analysis-progress" max="1" aria-label="Analysis progress" hidden></progress>
+        <audio id="recording-player" controls preload="metadata" aria-label="Original recording" hidden></audio>
+
+        <section class="score-settings" id="review" aria-labelledby="review-heading" hidden>
+            <h2 id="review-heading">Review draft</h2>
+            <div class="score-inputs">
+                <label class="score-field">Sa (Hz)
+                    <input id="sa" type="number" min="40" max="1200" step="0.01" inputmode="decimal">
+                </label>
+                <div class="score-field">
+                    <label for="sa-candidates">Sa candidates</label>
+                    <select id="sa-candidates"><option value="">Choose an estimate</option></select>
+                </div>
+                <div class="score-field">
+                    <label for="score-taal">Taal</label>
+                    <select id="score-taal"><option value="">Unconfirmed</option></select>
+                </div>
+                <label class="score-field">BPM
+                    <input id="score-bpm" type="number" min="20" max="350" step="0.1" inputmode="decimal">
+                </label>
+                <label class="score-field">Sam (seconds)
+                    <input id="sam" type="number" min="0" step="0.01" inputmode="decimal">
+                </label>
+                <div class="score-actions">
+                    <button id="use-playhead" type="button">Use playhead for Sam</button>
+                </div>
+            </div>
+        </section>
+        <section class="score-output" id="output" aria-labelledby="notation-heading" hidden>
+            <div class="score-toolbar">
+                <h2 id="notation-heading">Draft swara notation</h2>
+                <button id="export-score" type="button">Download notation</button>
+            </div>
+            <div class="score-table-wrap">
+                <table aria-label="Timestamped swaras">
+                    <thead>
+                        <tr><th scope="col">Start</th><th scope="col">End</th><th scope="col">Swara</th><th scope="col">Cycle</th><th scope="col">Matra</th></tr>
+                    </thead>
+                    <tbody id="notes"></tbody>
+                </table>
+            </div>
+            <div class="score-toolbar" aria-label="Notation pages">
+                <span id="note-count" aria-live="polite"></span>
+                <div class="score-actions">
+                    <button id="previous" type="button" aria-label="Previous notes">&#8592;</button>
+                    <button id="next" type="button" aria-label="Next notes">&#8594;</button>
+                </div>
+            </div>
+        </section>
+    </main>
+</body>
+</html>

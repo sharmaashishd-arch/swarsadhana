@@ -141,7 +141,8 @@ flutter run
 
 ## Song Decomposer
 
-The [local Python Song Decomposer](docs/song-decomposer.md) analyzes a recording
+Open **Song Decomposer** in the web Exercise Library for on-device swara
+transcription. The [Python Song Decomposer](docs/song-decomposer.md) analyzes a recording
 and exports aligned WAV layers, draft swara notation, and GarageBand-ready MIDI.
 
 ## Ear Practice

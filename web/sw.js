@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'swarsadhana-v10';
+const CACHE_VERSION = 'swarsadhana-v11';
 const AUDIO_CACHE = 'swarsadhana-audio-v1';
 const FONT_CACHE = 'swarsadhana-fonts-v1';
 const scope = new URL(self.registration.scope);
@@ -6,10 +6,12 @@ const scope = new URL(self.registration.scope);
 const PRECACHE_URLS = [
   './',
   'index.html',
+  'decomposer.html',
   'styles.css',
   'css/robot-riyaaz.css',
   'css/robot-guruji.css',
   'css/ear-practice.css',
+  'css/song-decomposer.css',
   'js/practice-defaults.js',
   'js/music-constants.js',
   'js/taal-definitions.js',
@@ -23,6 +25,10 @@ const PRECACHE_URLS = [
   'assets/soundfonts/instruments.json',
   'assets/soundfonts/Licenses.txt',
   'js/realistic-audio-engine.js',
+  'js/yin-pitch.js',
+  'js/song-decomposer.js',
+  'js/song-decomposer-ui.js',
+  'js/song-decomposer-worker.js',
   'js/robot-riyaaz.js',
   'js/raga-score.js',
   'js/robot-riyaaz-ui.js',

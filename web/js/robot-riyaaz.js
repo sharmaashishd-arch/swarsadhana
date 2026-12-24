@@ -662,63 +662,7 @@ class PitchDetector {
      * More accurate than simple autocorrelation
      */
     yinDetect(buffer, sampleRate) {
-        const bufferSize = buffer.length;
-        const yinBuffer = new Float32Array(bufferSize / 2);
-        
-        // Check if signal is loud enough
-        let rms = 0;
-        for (let i = 0; i < bufferSize; i++) {
-            rms += buffer[i] * buffer[i];
-        }
-        rms = Math.sqrt(rms / bufferSize);
-        if (rms < 0.01) return -1; // Too quiet
-        
-        // Step 1 & 2: Compute difference function
-        let runningSum = 0;
-        yinBuffer[0] = 1;
-        
-        for (let tau = 1; tau < bufferSize / 2; tau++) {
-            let delta = 0;
-            for (let i = 0; i < bufferSize / 2; i++) {
-                const diff = buffer[i] - buffer[i + tau];
-                delta += diff * diff;
-            }
-            
-            runningSum += delta;
-            yinBuffer[tau] = delta * tau / runningSum;
-        }
-        
-        // Step 3: Absolute threshold
-        let tau = 2;
-        while (tau < bufferSize / 2) {
-            if (yinBuffer[tau] < this.threshold) {
-                while (tau + 1 < bufferSize / 2 && yinBuffer[tau + 1] < yinBuffer[tau]) {
-                    tau++;
-                }
-                break;
-            }
-            tau++;
-        }
-        
-        if (tau === bufferSize / 2) return -1;
-        
-        // Step 4: Parabolic interpolation
-        let betterTau;
-        const x0 = tau < 1 ? tau : tau - 1;
-        const x2 = tau + 1 < bufferSize / 2 ? tau + 1 : tau;
-        
-        if (x0 === tau) {
-            betterTau = yinBuffer[tau] <= yinBuffer[x2] ? tau : x2;
-        } else if (x2 === tau) {
-            betterTau = yinBuffer[tau] <= yinBuffer[x0] ? tau : x0;
-        } else {
-            const s0 = yinBuffer[x0];
-            const s1 = yinBuffer[tau];
-            const s2 = yinBuffer[x2];
-            betterTau = tau + (s2 - s0) / (2 * (2 * s1 - s2 - s0));
-        }
-        
-        return sampleRate / betterTau;
+        return yinPitch(buffer, sampleRate, { threshold: this.threshold });
     }
     
     /**

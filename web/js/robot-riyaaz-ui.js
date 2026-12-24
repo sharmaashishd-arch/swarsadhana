@@ -122,6 +122,7 @@ class RobotRiyaazUI {
                 <div class="browser-header">
                     <h2>📚 Exercise Library</h2>
                     <p>Select an exercise to practice</p>
+                    <a class="library-tool" href="decomposer.html">Song Decomposer</a>
                 </div>
                 <div class="category-tabs">
                     ${categories.map(cat => `

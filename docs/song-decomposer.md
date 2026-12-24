@@ -1,5 +1,21 @@
 # Song Decomposer
 
+## Web version
+
+Open **Song Decomposer** from the Exercise Library. The browser decodes the
+selected audio file and tracks pitch in a worker. Recordings are not uploaded.
+Choose how much of the opening to analyze (up to six minutes, with a 40 MiB
+file limit). Results include time-stamped swaras and editable Sa. Set a taal,
+BPM and Sam to annotate matras; the browser does not guess the rhythm. Click a
+note's timestamp to check it against the original recording, or download the
+draft as Markdown.
+
+The browser version is geared toward a single prominent melodic line. It
+does not separate instruments, classify sections, or accept YouTube links.
+For those workflows, use the Python version below.
+
+## Python version
+
 The local Python engine prepares a draft transcription and GarageBand import
 package from a local WAV, FLAC, MP3 or M4A recording, or a single YouTube video.
 It currently runs as a CLI,
