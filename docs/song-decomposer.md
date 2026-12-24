@@ -2,7 +2,7 @@
 
 ## Web version
 
-Open **Song Decomposer** from the Exercise Library. The browser decodes the
+Select the **Song Decomposer** tab next to **Ear Practice** in the Exercise Library. The browser decodes the
 selected audio file and tracks pitch in a worker. Recordings are not uploaded.
 Choose how much of the opening to analyze (up to six minutes, with a 40 MiB
 file limit). Results include time-stamped swaras and editable Sa. Set a taal,

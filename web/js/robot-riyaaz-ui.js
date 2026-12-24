@@ -115,14 +115,14 @@ class RobotRiyaazUI {
             : categories[0];
         this.selectedCategory = activeCategory;
         const ragaIndex = categories.indexOf('Raga Scores');
-        categories.splice(ragaIndex < 0 ? categories.length : ragaIndex + 1, 0, 'Ear Practice');
+        categories.splice(ragaIndex < 0 ? categories.length : ragaIndex + 1, 0,
+            'Ear Practice', 'Song Decomposer');
         
         let html = `
             <div class="exercise-browser">
                 <div class="browser-header">
                     <h2>📚 Exercise Library</h2>
                     <p>Select an exercise to practice</p>
-                    <a class="library-tool" href="decomposer.html">Song Decomposer</a>
                 </div>
                 <div class="category-tabs">
                     ${categories.map(cat => `
@@ -145,7 +145,12 @@ class RobotRiyaazUI {
             this.earPracticeView.id = 'ear-practice-view';
             this.earPracticeView.hidden = true;
         }
-        container.querySelector('.exercise-browser').append(this.earPracticeView);
+        if (!this.decomposerView) {
+            this.decomposerView = document.createElement('section');
+            this.decomposerView.className = 'score-workspace score-workspace-embedded';
+            this.decomposerView.hidden = true;
+        }
+        container.querySelector('.exercise-browser').append(this.earPracticeView, this.decomposerView);
         this.currentView = 'browser';
     }
     
@@ -177,7 +182,9 @@ class RobotRiyaazUI {
     
     filterByCategory(category) {
         const earPractice = category === 'Ear Practice';
-        const alreadyInEarPractice = !this.earPracticeView.hidden;
+        const decomposer = category === 'Song Decomposer';
+        if (!earPractice && !this.earPracticeView.hidden) this.earPractice?.close();
+        if (!decomposer && !this.decomposerView.hidden) this.decomposerView.querySelector('audio')?.pause();
         document.querySelectorAll('.category-tab').forEach(tab => {
             const selected = tab.textContent.trim() === category;
             tab.classList.toggle('active', selected);
@@ -185,15 +192,29 @@ class RobotRiyaazUI {
         });
 
         const exercises = document.getElementById('exercise-list');
-        exercises.hidden = earPractice;
+        exercises.hidden = earPractice || decomposer;
         this.earPracticeView.hidden = !earPractice;
+        this.decomposerView.hidden = !decomposer;
         if (earPractice) {
             if (!this.earPractice) {
                 this.earPractice = new EarPracticeUI(this);
                 this.earPractice.open(this.earPracticeView);
             }
+        } else if (decomposer) {
+            if (!this.decomposerLoad) {
+                const status = document.createElement('p');
+                status.setAttribute('role', 'status');
+                status.textContent = 'Loading Song Decomposer...';
+                this.decomposerView.replaceChildren(status);
+                this.decomposerLoad = import('./song-decomposer-ui.js')
+                    .then(({ loadSongDecomposer }) => loadSongDecomposer(this.decomposerView))
+                    .catch(() => {
+                        this.decomposerLoad = null;
+                        status.textContent = 'Song Decomposer could not load. Select the tab to retry.';
+                        this.decomposerView.replaceChildren(status);
+                    });
+            }
         } else {
-            if (alreadyInEarPractice) this.earPractice?.close();
             this.selectedCategory = category;
             exercises.innerHTML = this.renderExerciseList(category);
         }

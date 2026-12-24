@@ -28,7 +28,15 @@ function toneWav() {
 test('decomposes a local recording and exports an edited score on a narrow screen', async ({ page }) => {
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto('/');
-    await page.getByRole('link', { name: 'Song Decomposer' }).click();
+    const categories = page.locator('.category-tabs');
+    const decomposer = categories.getByRole('button', { name: 'Song Decomposer', exact: true });
+    await expect(decomposer).toBeVisible();
+    const names = (await categories.getByRole('button').allTextContents()).map(text => text.trim());
+    expect(names.slice(names.indexOf('Raga Scores'), names.indexOf('Raga Scores') + 3))
+        .toEqual(['Raga Scores', 'Ear Practice', 'Song Decomposer']);
+    await decomposer.click();
+    await expect(decomposer).toHaveAttribute('aria-pressed', 'true');
+    await expect(page).toHaveURL(/\/$/);
     await expect(page.getByRole('heading', { name: 'Song Decomposer' })).toBeVisible();
     expect(await page.locator('body').evaluate(body => body.scrollWidth)).toBeLessThanOrEqual(375);
     const uploads = [];
@@ -48,5 +56,20 @@ test('decomposes a local recording and exports an edited score on a narrow scree
     await page.getByRole('button', { name: 'Download notation' }).click();
     const file = await downloaded;
     expect(await readFile(await file.path(), 'utf8')).toContain('120 BPM; Sam at 1 s');
+    await categories.getByRole('button', { name: 'Ear Practice' }).click();
+    await expect(page.getByRole('heading', { name: 'Song Decomposer' })).toBeHidden();
+    await expect(page.getByRole('heading', { name: 'Ear Practice' })).toBeVisible();
+    await decomposer.click();
+    await expect(sa).toHaveValue('196');
+    await expect(page.locator('#notes')).toContainText('Re');
     expect(uploads).toEqual([]);
+});
+
+test('direct decomposer link still runs independently', async ({ page }) => {
+    await page.goto('/decomposer.html');
+    await page.getByLabel('Recording', { exact: true }).setInputFiles({
+        name: 'reference.wav', mimeType: 'audio/wav', buffer: toneWav(),
+    });
+    await page.getByRole('button', { name: 'Analyze recording' }).click();
+    await expect(page.locator('#notes')).toContainText('Sa');
 });

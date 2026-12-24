@@ -9,8 +9,11 @@
     <link rel="stylesheet" href="css/song-decomposer.css">
     <script defer src="js/taal-definitions.js"></script>
     <script defer src="js/music-constants.js"></script>
-    <script defer src="js/song-decomposer.js"></script>
-    <script defer src="js/song-decomposer-ui.js"></script>
+    <script type="module">
+        import { setupSongDecomposer } from './js/song-decomposer-ui.js';
+        setupSongDecomposer(document.querySelector('.score-workspace'));
+        if ('serviceWorker' in navigator) navigator.serviceWorker.register('sw.js').catch(() => {});
+    </script>
 </head>
 <body>
     <header class="header">

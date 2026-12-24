@@ -1,11 +1,12 @@
-:root { color-scheme: dark; }
 .score-workspace {
+    color-scheme: dark;
     width: min(100% - 2rem, 58rem);
     margin: 0 auto;
     padding: 1.5rem 0 3rem;
 }
-.score-workspace h1 { margin-bottom: 1.2rem; color: var(--gold-light); font-size: 1.65rem; }
 .score-workspace h2 { margin-bottom: .75rem; font-size: 1.1rem; }
+.score-workspace :is(h1, .score-title) { margin-bottom: 1.2rem; color: var(--gold-light); font-size: 1.65rem; }
+.score-workspace-embedded { width: min(100%, 58rem); }
 .score-back { color: var(--gold-light); text-underline-offset: .2em; }
 .score-inputs {
     display: grid;

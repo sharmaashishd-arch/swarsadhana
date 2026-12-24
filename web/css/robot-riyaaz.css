@@ -48,13 +48,6 @@
     font-size: 0.9rem;
 }
 
-.library-tool {
-    display: inline-block;
-    margin-top: .65rem;
-    color: var(--gold-light);
-    text-underline-offset: .2em;
-}
-
 .category-tabs {
     display: flex;
     gap: 0.5rem;
