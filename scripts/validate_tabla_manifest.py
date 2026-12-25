@@ -16,6 +16,8 @@ Allowed licenses:
 import json
 import os
 import sys
+import wave
+from pathlib import Path
 
 MANIFEST_PATH = os.path.join(
     os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
@@ -74,6 +76,15 @@ def main():
         wav_path = os.path.join(ASSETS_BASE, entry["filename"])
         if not os.path.isfile(wav_path):
             errors.append(f"{prefix}: WAV file not found at {wav_path}")
+        else:
+            with wave.open(wav_path, "rb") as wav:
+                if (wav.getnchannels(), wav.getsampwidth(), wav.getframerate()) != (1, 2, 44100):
+                    errors.append(f"{prefix}: expected mono 16-bit 44100 Hz PCM")
+                if wav.getnframes() == 0:
+                    errors.append(f"{prefix}: empty sample")
+            web_path = Path(ASSETS_BASE).parents[2] / "web/assets/audio/tabla" / entry["filename"]
+            if not web_path.is_file() or web_path.read_bytes() != Path(wav_path).read_bytes():
+                errors.append(f"{prefix}: web and native samples differ")
 
         bol = entry["bol"]
         variant = entry["variant"]

@@ -1,5 +1,5 @@
-const CACHE_VERSION = 'swarsadhana-v12';
-const AUDIO_CACHE = 'swarsadhana-audio-v1';
+const CACHE_VERSION = 'swarsadhana-v13';
+const AUDIO_CACHE = 'swarsadhana-audio-v2';
 const FONT_CACHE = 'swarsadhana-fonts-v1';
 const scope = new URL(self.registration.scope);
 

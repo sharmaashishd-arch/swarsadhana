@@ -58,23 +58,29 @@ To add a voice, add it to `assets/soundfonts/instruments.json`, include its matc
 ## TablaKit One-Shot Samples
 
 **Files:** `assets/audio/tabla/oneshots/<bol>/v1.wav`, `v2.wav` (7 bols × 2 variants = 14 files)
-**Source:** Physically-modeled synthesis via `scripts/synthesize_tabla.py`
-**License:** Generated — no license needed, no attribution required
+**Source:** [Sonic Pi's CC0 sample collection](https://github.com/sonic-pi-net/sonic-pi/blob/68a38d07b8bd7e261e05649228f365635641b55c/etc/samples/README.md), originally recorded by [mmiron (formerly dio_333) on Freesound](https://freesound.org/people/mmiron/packs/8162/).
+**License:** [CC0](https://creativecommons.org/publicdomain/zero/1.0/), no attribution required
 **Manifest:** `assets/audio/tabla/manifest.json` (validated by `scripts/validate_tabla_manifest.py`)
 
 | Bol | Type | Description |
 |-----|------|-------------|
 | dha | Dayan + Bayan | Both drums, deep bass + pitched ring |
 | dhin | Dayan + Bayan | Brighter dayan + bayan bass |
-| tin | Dayan only | Bright ring, long sustain |
+| tin | Dayan only | Open Tun recordings approximate the ringing Tin stroke |
 | na | Dayan only | Clear pitched stroke |
-| ta | Dayan only | Open stroke, shorter decay |
+| ta | Dayan only | Dry Te recordings approximate the shorter treble stroke |
 | ge | Bayan only | Deep bass with pitch glide |
 | ke | Bayan only | Dry rim hit, short decay |
 
-**Synthesis model:** Additive synthesis with near-harmonic partials (Raman membrane modes),
-noise burst transients, exponential decay envelopes, and one-pole lowpass filtering.
-Two variants per bol with slight frequency/timing jitter for round-robin natural variation.
+**Processing:** Two independently recorded strikes per basic bol, with DC removal,
+onset trimming, a short tail fade, and peak balancing. Dha and Dhin combine their
+respective treble strike with Ge. No synthetic pitch jitter or added noise.
+The same WAVs are used by Flutter and the web app.
+
+**Rebuild:** Install `numpy` and `soundfile` in a Python virtual environment, then
+run `python scripts/prepare_recorded_tabla.py`. Source recipes are stored separately
+in `assets/audio/tabla/recorded_sources.json` and pin the exact upstream revision.
+The older synthetic generator remains available for experiments with a separate output directory.
 
 ### Legacy Tabla Loops (deprecated)
 

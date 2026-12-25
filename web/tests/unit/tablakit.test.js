@@ -151,4 +151,22 @@ describe('TablaKit manifest', () => {
             expect(existsSync(p)).toBe(true);
         }
     });
+
+    it('ships distinct recorded variants with identical web and native audio', () => {
+        const manifest = JSON.parse(readFileSync(manifestPath, 'utf-8'));
+        const nativeBase = join(manifestPath, '..');
+        const webBase = join(__dirname, '..', '..', 'assets', 'audio', 'tabla');
+        for (const s of manifest.samples) {
+            expect(s.license).toBe('CC0');
+            expect(s.sources.length).toBe(['dha', 'dhin'].includes(s.bol) ? 2 : 1);
+            const wav = readFileSync(join(webBase, s.filename));
+            expect(wav.equals(readFileSync(join(nativeBase, s.filename)))).toBe(true);
+            expect(wav.toString('ascii', 0, 4)).toBe('RIFF');
+            expect(wav.readUInt16LE(22)).toBe(1);
+            expect(wav.readUInt32LE(24)).toBe(44100);
+            expect(wav.readUInt16LE(34)).toBe(16);
+            const other = s.filename.replace(s.variant, s.variant === 'v1' ? 'v2' : 'v1');
+            expect(wav.equals(readFileSync(join(webBase, other)))).toBe(false);
+        }
+    });
 });

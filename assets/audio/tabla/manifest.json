@@ -1,118 +1,238 @@
 {
-  "description": "TablaKit — physically-modeled tabla one-shot samples",
-  "generated_by": "scripts/synthesize_tabla.py",
+  "description": "Recorded tabla one-shots and layered two-hand strokes",
+  "generated_by": "scripts/prepare_recorded_tabla.py",
   "format": "WAV 44100Hz 16-bit mono",
+  "credit": "Freesound contributor mmiron (formerly dio_333), via Sonic Pi",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
   "samples": [
-    {
-      "filename": "oneshots/dha/v1.wav",
-      "bol": "dha",
-      "variant": "v1",
-      "source_url": "synthesized:scripts/synthesize_tabla.py",
-      "license": "generated-no-license-needed",
-      "attribution_required": false
-    },
-    {
-      "filename": "oneshots/dha/v2.wav",
-      "bol": "dha",
-      "variant": "v2",
-      "source_url": "synthesized:scripts/synthesize_tabla.py",
-      "license": "generated-no-license-needed",
-      "attribution_required": false
-    },
-    {
-      "filename": "oneshots/dhin/v1.wav",
-      "bol": "dhin",
-      "variant": "v1",
-      "source_url": "synthesized:scripts/synthesize_tabla.py",
-      "license": "generated-no-license-needed",
-      "attribution_required": false
-    },
-    {
-      "filename": "oneshots/dhin/v2.wav",
-      "bol": "dhin",
-      "variant": "v2",
-      "source_url": "synthesized:scripts/synthesize_tabla.py",
-      "license": "generated-no-license-needed",
-      "attribution_required": false
-    },
-    {
-      "filename": "oneshots/tin/v1.wav",
-      "bol": "tin",
-      "variant": "v1",
-      "source_url": "synthesized:scripts/synthesize_tabla.py",
-      "license": "generated-no-license-needed",
-      "attribution_required": false
-    },
-    {
-      "filename": "oneshots/tin/v2.wav",
-      "bol": "tin",
-      "variant": "v2",
-      "source_url": "synthesized:scripts/synthesize_tabla.py",
-      "license": "generated-no-license-needed",
-      "attribution_required": false
-    },
     {
       "filename": "oneshots/na/v1.wav",
       "bol": "na",
       "variant": "v1",
-      "source_url": "synthesized:scripts/synthesize_tabla.py",
-      "license": "generated-no-license-needed",
+      "source_url": "https://raw.githubusercontent.com/sonic-pi-net/sonic-pi/68a38d07b8bd7e261e05649228f365635641b55c/etc/samples/tabla_na.flac",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/sonic-pi-net/sonic-pi/68a38d07b8bd7e261e05649228f365635641b55c/etc/samples/tabla_na.flac",
+          "original_url": "https://freesound.org/s/130421/",
+          "gain": 1.0
+        }
+      ],
+      "license": "CC0",
       "attribution_required": false
     },
     {
       "filename": "oneshots/na/v2.wav",
       "bol": "na",
       "variant": "v2",
-      "source_url": "synthesized:scripts/synthesize_tabla.py",
-      "license": "generated-no-license-needed",
+      "source_url": "https://raw.githubusercontent.com/sonic-pi-net/sonic-pi/68a38d07b8bd7e261e05649228f365635641b55c/etc/samples/tabla_na_s.flac",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/sonic-pi-net/sonic-pi/68a38d07b8bd7e261e05649228f365635641b55c/etc/samples/tabla_na_s.flac",
+          "original_url": "https://freesound.org/s/130428/",
+          "gain": 1.0
+        }
+      ],
+      "license": "CC0",
+      "attribution_required": false
+    },
+    {
+      "filename": "oneshots/tin/v1.wav",
+      "bol": "tin",
+      "variant": "v1",
+      "source_url": "https://raw.githubusercontent.com/sonic-pi-net/sonic-pi/68a38d07b8bd7e261e05649228f365635641b55c/etc/samples/tabla_tun1.flac",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/sonic-pi-net/sonic-pi/68a38d07b8bd7e261e05649228f365635641b55c/etc/samples/tabla_tun1.flac",
+          "original_url": "https://freesound.org/s/130416/",
+          "gain": 1.0
+        }
+      ],
+      "license": "CC0",
+      "attribution_required": false
+    },
+    {
+      "filename": "oneshots/tin/v2.wav",
+      "bol": "tin",
+      "variant": "v2",
+      "source_url": "https://raw.githubusercontent.com/sonic-pi-net/sonic-pi/68a38d07b8bd7e261e05649228f365635641b55c/etc/samples/tabla_tun2.flac",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/sonic-pi-net/sonic-pi/68a38d07b8bd7e261e05649228f365635641b55c/etc/samples/tabla_tun2.flac",
+          "original_url": "https://freesound.org/s/130419/",
+          "gain": 1.0
+        }
+      ],
+      "license": "CC0",
       "attribution_required": false
     },
     {
       "filename": "oneshots/ta/v1.wav",
       "bol": "ta",
       "variant": "v1",
-      "source_url": "synthesized:scripts/synthesize_tabla.py",
-      "license": "generated-no-license-needed",
+      "source_url": "https://raw.githubusercontent.com/sonic-pi-net/sonic-pi/68a38d07b8bd7e261e05649228f365635641b55c/etc/samples/tabla_te1.flac",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/sonic-pi-net/sonic-pi/68a38d07b8bd7e261e05649228f365635641b55c/etc/samples/tabla_te1.flac",
+          "original_url": "https://freesound.org/s/130429/",
+          "gain": 1.0
+        }
+      ],
+      "license": "CC0",
       "attribution_required": false
     },
     {
       "filename": "oneshots/ta/v2.wav",
       "bol": "ta",
       "variant": "v2",
-      "source_url": "synthesized:scripts/synthesize_tabla.py",
-      "license": "generated-no-license-needed",
+      "source_url": "https://raw.githubusercontent.com/sonic-pi-net/sonic-pi/68a38d07b8bd7e261e05649228f365635641b55c/etc/samples/tabla_te2.flac",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/sonic-pi-net/sonic-pi/68a38d07b8bd7e261e05649228f365635641b55c/etc/samples/tabla_te2.flac",
+          "original_url": "https://freesound.org/s/130418/",
+          "gain": 1.0
+        }
+      ],
+      "license": "CC0",
       "attribution_required": false
     },
     {
       "filename": "oneshots/ge/v1.wav",
       "bol": "ge",
       "variant": "v1",
-      "source_url": "synthesized:scripts/synthesize_tabla.py",
-      "license": "generated-no-license-needed",
+      "source_url": "https://raw.githubusercontent.com/sonic-pi-net/sonic-pi/68a38d07b8bd7e261e05649228f365635641b55c/etc/samples/tabla_ghe1.flac",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/sonic-pi-net/sonic-pi/68a38d07b8bd7e261e05649228f365635641b55c/etc/samples/tabla_ghe1.flac",
+          "original_url": "https://freesound.org/s/130406/",
+          "gain": 1.0
+        }
+      ],
+      "license": "CC0",
       "attribution_required": false
     },
     {
       "filename": "oneshots/ge/v2.wav",
       "bol": "ge",
       "variant": "v2",
-      "source_url": "synthesized:scripts/synthesize_tabla.py",
-      "license": "generated-no-license-needed",
+      "source_url": "https://raw.githubusercontent.com/sonic-pi-net/sonic-pi/68a38d07b8bd7e261e05649228f365635641b55c/etc/samples/tabla_ghe4.flac",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/sonic-pi-net/sonic-pi/68a38d07b8bd7e261e05649228f365635641b55c/etc/samples/tabla_ghe4.flac",
+          "original_url": "https://freesound.org/s/130411/",
+          "gain": 1.0
+        }
+      ],
+      "license": "CC0",
       "attribution_required": false
     },
     {
       "filename": "oneshots/ke/v1.wav",
       "bol": "ke",
       "variant": "v1",
-      "source_url": "synthesized:scripts/synthesize_tabla.py",
-      "license": "generated-no-license-needed",
+      "source_url": "https://raw.githubusercontent.com/sonic-pi-net/sonic-pi/68a38d07b8bd7e261e05649228f365635641b55c/etc/samples/tabla_ke1.flac",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/sonic-pi-net/sonic-pi/68a38d07b8bd7e261e05649228f365635641b55c/etc/samples/tabla_ke1.flac",
+          "original_url": "https://freesound.org/s/130413/",
+          "gain": 1.0
+        }
+      ],
+      "license": "CC0",
       "attribution_required": false
     },
     {
       "filename": "oneshots/ke/v2.wav",
       "bol": "ke",
       "variant": "v2",
-      "source_url": "synthesized:scripts/synthesize_tabla.py",
-      "license": "generated-no-license-needed",
+      "source_url": "https://raw.githubusercontent.com/sonic-pi-net/sonic-pi/68a38d07b8bd7e261e05649228f365635641b55c/etc/samples/tabla_ke3.flac",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/sonic-pi-net/sonic-pi/68a38d07b8bd7e261e05649228f365635641b55c/etc/samples/tabla_ke3.flac",
+          "original_url": "https://freesound.org/s/130423/",
+          "gain": 1.0
+        }
+      ],
+      "license": "CC0",
+      "attribution_required": false
+    },
+    {
+      "filename": "oneshots/dha/v1.wav",
+      "bol": "dha",
+      "variant": "v1",
+      "source_url": "https://raw.githubusercontent.com/sonic-pi-net/sonic-pi/68a38d07b8bd7e261e05649228f365635641b55c/etc/samples/tabla_na.flac",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/sonic-pi-net/sonic-pi/68a38d07b8bd7e261e05649228f365635641b55c/etc/samples/tabla_na.flac",
+          "original_url": "https://freesound.org/s/130421/",
+          "gain": 1.0
+        },
+        {
+          "url": "https://raw.githubusercontent.com/sonic-pi-net/sonic-pi/68a38d07b8bd7e261e05649228f365635641b55c/etc/samples/tabla_ghe1.flac",
+          "original_url": "https://freesound.org/s/130406/",
+          "gain": 0.85
+        }
+      ],
+      "license": "CC0",
+      "attribution_required": false
+    },
+    {
+      "filename": "oneshots/dha/v2.wav",
+      "bol": "dha",
+      "variant": "v2",
+      "source_url": "https://raw.githubusercontent.com/sonic-pi-net/sonic-pi/68a38d07b8bd7e261e05649228f365635641b55c/etc/samples/tabla_na_s.flac",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/sonic-pi-net/sonic-pi/68a38d07b8bd7e261e05649228f365635641b55c/etc/samples/tabla_na_s.flac",
+          "original_url": "https://freesound.org/s/130428/",
+          "gain": 1.0
+        },
+        {
+          "url": "https://raw.githubusercontent.com/sonic-pi-net/sonic-pi/68a38d07b8bd7e261e05649228f365635641b55c/etc/samples/tabla_ghe4.flac",
+          "original_url": "https://freesound.org/s/130411/",
+          "gain": 0.85
+        }
+      ],
+      "license": "CC0",
+      "attribution_required": false
+    },
+    {
+      "filename": "oneshots/dhin/v1.wav",
+      "bol": "dhin",
+      "variant": "v1",
+      "source_url": "https://raw.githubusercontent.com/sonic-pi-net/sonic-pi/68a38d07b8bd7e261e05649228f365635641b55c/etc/samples/tabla_tun1.flac",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/sonic-pi-net/sonic-pi/68a38d07b8bd7e261e05649228f365635641b55c/etc/samples/tabla_tun1.flac",
+          "original_url": "https://freesound.org/s/130416/",
+          "gain": 1.0
+        },
+        {
+          "url": "https://raw.githubusercontent.com/sonic-pi-net/sonic-pi/68a38d07b8bd7e261e05649228f365635641b55c/etc/samples/tabla_ghe1.flac",
+          "original_url": "https://freesound.org/s/130406/",
+          "gain": 0.85
+        }
+      ],
+      "license": "CC0",
+      "attribution_required": false
+    },
+    {
+      "filename": "oneshots/dhin/v2.wav",
+      "bol": "dhin",
+      "variant": "v2",
+      "source_url": "https://raw.githubusercontent.com/sonic-pi-net/sonic-pi/68a38d07b8bd7e261e05649228f365635641b55c/etc/samples/tabla_tun2.flac",
+      "sources": [
+        {
+          "url": "https://raw.githubusercontent.com/sonic-pi-net/sonic-pi/68a38d07b8bd7e261e05649228f365635641b55c/etc/samples/tabla_tun2.flac",
+          "original_url": "https://freesound.org/s/130419/",
+          "gain": 1.0
+        },
+        {
+          "url": "https://raw.githubusercontent.com/sonic-pi-net/sonic-pi/68a38d07b8bd7e261e05649228f365635641b55c/etc/samples/tabla_ghe4.flac",
+          "original_url": "https://freesound.org/s/130411/",
+          "gain": 0.85
+        }
+      ],
+      "license": "CC0",
       "attribution_required": false
     }
   ]

@@ -18,10 +18,11 @@ Tabla acoustics:
     ~1 : 1.59 : 2.14 : 2.30 (Bessel zeros). Very short decay (150-400ms).
     Ge has characteristic downward pitch sweep.
 
-Output: assets/audio/tabla/oneshots/<bol>/v{1,2}.wav
+Legacy synthetic kit. Output: explicit destination directory.
 Format: 44100 Hz, 16-bit, mono
 """
 
+import argparse
 import os
 import struct
 import math
@@ -360,6 +361,15 @@ BOL_GENERATORS = {
 
 
 def main():
+    global OUTPUT_BASE
+    parser = argparse.ArgumentParser(description="Render the legacy synthetic tabla kit.")
+    parser.add_argument("output", help="Destination directory for synthetic samples")
+    OUTPUT_BASE = parser.parse_args().output
+    if os.path.realpath(OUTPUT_BASE) == os.path.realpath(os.path.join(
+        os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
+        "assets", "audio", "tabla", "oneshots",
+    )):
+        parser.error("The production kit uses recordings; choose a separate output directory.")
     random.seed(42)
     total = 0
 

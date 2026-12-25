@@ -1,0 +1,15 @@
+{
+  "source_base": "https://raw.githubusercontent.com/sonic-pi-net/sonic-pi/68a38d07b8bd7e261e05649228f365635641b55c/etc/samples/",
+  "license": "CC0",
+  "license_url": "https://creativecommons.org/publicdomain/zero/1.0/",
+  "credit": "Freesound contributor mmiron (formerly dio_333), via Sonic Pi",
+  "bols": {
+    "na": {"sources": ["tabla_na", "tabla_na_s"], "ids": [130421, 130428], "peak": 0.68},
+    "tin": {"sources": ["tabla_tun1", "tabla_tun2"], "ids": [130416, 130419], "peak": 0.58, "note": "Open Tun strokes approximate the ringing Tin timbre."},
+    "ta": {"sources": ["tabla_te1", "tabla_te2"], "ids": [130429, 130418], "peak": 0.55, "note": "Dry Te strokes provide the muted treble articulation."},
+    "ge": {"sources": ["tabla_ghe1", "tabla_ghe4"], "ids": [130406, 130411], "peak": 0.60},
+    "ke": {"sources": ["tabla_ke1", "tabla_ke3"], "ids": [130413, 130423], "peak": 0.45},
+    "dha": {"mix": {"na": 1.0, "ge": 0.85}, "peak": 0.72},
+    "dhin": {"mix": {"tin": 1.0, "ge": 0.85}, "peak": 0.72}
+  }
+}
