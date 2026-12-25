@@ -1,4 +1,4 @@
-const CACHE_VERSION = 'swarsadhana-v13';
+const CACHE_VERSION = 'swarsadhana-v14';
 const AUDIO_CACHE = 'swarsadhana-audio-v2';
 const FONT_CACHE = 'swarsadhana-fonts-v1';
 const scope = new URL(self.registration.scope);
@@ -12,6 +12,7 @@ const PRECACHE_URLS = [
   'css/robot-guruji.css',
   'css/ear-practice.css',
   'css/song-decomposer.css',
+  'css/taal-practice.css',
   'js/practice-defaults.js',
   'js/music-constants.js',
   'js/taal-definitions.js',
@@ -34,10 +35,14 @@ const PRECACHE_URLS = [
   'js/robot-riyaaz-ui.js',
   'js/ear-practice.js',
   'js/ear-practice-ui.js',
+  'js/taal-practice.js',
+  'js/taal-practice-player.js',
+  'js/taal-practice-ui.js',
   'js/robot-guruji.js',
   'assets/exercises/hindustani_class1.json',
   'assets/exercises/raga_scores.json',
   'assets/exercises/ear_practice.json',
+  'assets/exercises/taal_practice.json',
   'manifest.json',
   'favicon.png',
   'icons/icon-192.png',

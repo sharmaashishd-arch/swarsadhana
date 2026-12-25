@@ -482,18 +482,21 @@ class RealisticTablaEngine {
 
         const bolName = this._resolveBolName(bol);
 
-        const variantIndex = this.roundRobin[bolName] || 0;
-        this.roundRobin[bolName] = 1 - variantIndex;
-        const key = `${bolName}_v${variantIndex + 1}`;
-
-        const buffer = this.sampleBuffers[key];
-        if (!buffer) return;
-
         let accentGain = 1.0;
         if (isSam)        accentGain = 1.3;
         else if (isTali)  accentGain = 1.1;
         else if (isKhali) accentGain = 0.85;
 
+        this.scheduleSample(bolName, when, this.outputGain, accentGain);
+    }
+
+    scheduleSample(bolName, when, output, accentGain = 1) {
+        const ctx = this.engine.ctx;
+        const variantIndex = this.roundRobin[bolName] || 0;
+        this.roundRobin[bolName] = 1 - variantIndex;
+        const buffer = this.sampleBuffers[`${bolName}_v${variantIndex + 1}`] ||
+            this.sampleBuffers[`${bolName}_v${2 - variantIndex}`];
+        if (!buffer || !output) return;
         const source = ctx.createBufferSource();
         source.buffer = buffer;
 
@@ -501,8 +504,9 @@ class RealisticTablaEngine {
         gain.gain.value = accentGain;
 
         source.connect(gain);
-        gain.connect(this.outputGain);
+        gain.connect(output);
         source.start(when);
+        return source;
     }
 
     setTempo(bpm) {

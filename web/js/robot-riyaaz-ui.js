@@ -116,7 +116,7 @@ class RobotRiyaazUI {
         this.selectedCategory = activeCategory;
         const ragaIndex = categories.indexOf('Raga Scores');
         categories.splice(ragaIndex < 0 ? categories.length : ragaIndex + 1, 0,
-            'Ear Practice', 'Song Decomposer');
+            'Ear Practice', 'Song Decomposer', 'Taal & Laya');
         
         let html = `
             <div class="exercise-browser">
@@ -150,7 +150,13 @@ class RobotRiyaazUI {
             this.decomposerView.className = 'score-workspace score-workspace-embedded';
             this.decomposerView.hidden = true;
         }
-        container.querySelector('.exercise-browser').append(this.earPracticeView, this.decomposerView);
+        if (!this.taalPracticeView) {
+            this.taalPracticeView = document.createElement('div');
+            this.taalPracticeView.id = 'taal-practice-view';
+            this.taalPracticeView.hidden = true;
+        }
+        this.taalPracticeView.hidden = true;
+        container.querySelector('.exercise-browser').append(this.earPracticeView, this.decomposerView, this.taalPracticeView);
         this.currentView = 'browser';
     }
     
@@ -183,8 +189,10 @@ class RobotRiyaazUI {
     filterByCategory(category) {
         const earPractice = category === 'Ear Practice';
         const decomposer = category === 'Song Decomposer';
+        const taalPractice = category === 'Taal & Laya';
         if (!earPractice && !this.earPracticeView.hidden) this.earPractice?.close();
         if (!decomposer && !this.decomposerView.hidden) this.decomposerView.querySelector('audio')?.pause();
+        if (!taalPractice && !this.taalPracticeView.hidden) this.taalPractice?.close();
         document.querySelectorAll('.category-tab').forEach(tab => {
             const selected = tab.textContent.trim() === category;
             tab.classList.toggle('active', selected);
@@ -192,9 +200,10 @@ class RobotRiyaazUI {
         });
 
         const exercises = document.getElementById('exercise-list');
-        exercises.hidden = earPractice || decomposer;
+        exercises.hidden = earPractice || decomposer || taalPractice;
         this.earPracticeView.hidden = !earPractice;
         this.decomposerView.hidden = !decomposer;
+        this.taalPracticeView.hidden = !taalPractice;
         if (earPractice) {
             if (!this.earPractice) {
                 this.earPractice = new EarPracticeUI(this);
@@ -212,6 +221,19 @@ class RobotRiyaazUI {
                         this.decomposerLoad = null;
                         status.textContent = 'Song Decomposer could not load. Select the tab to retry.';
                         this.decomposerView.replaceChildren(status);
+                    });
+            }
+        } else if (taalPractice) {
+            if (!this.taalPracticeLoad) {
+                this.taalPracticeView.textContent = 'Loading Taal & Laya…';
+                this.taalPracticeLoad = import('./taal-practice-ui.js')
+                    .then(async ({ TaalPracticeUI }) => {
+                        this.taalPractice = new TaalPracticeUI(this, this.taalPracticeView);
+                        await this.taalPractice.open();
+                    })
+                    .catch(() => {
+                        this.taalPracticeLoad = null;
+                        this.taalPracticeView.textContent = 'Taal & Laya could not load. Select the tab to retry.';
                     });
             }
         } else {

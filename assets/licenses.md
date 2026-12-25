@@ -90,6 +90,14 @@ The older synthetic generator remains available for experiments with a separate 
 **License:** [MIT License](https://github.com/oormicreations/naad/blob/master/LICENSE)
 **Status:** Replaced by TablaKit one-shots. Kept for reference only.
 
+### Taal & Laya Spoken Guide
+
+The web app bundles isolated Hindi syllables synthesized locally using
+[eSpeak NG](https://github.com/espeak-ng/espeak-ng), not sampled from a teacher or
+commercial recording. Rebuild with `python3 scripts/prepare_taal_voice.py` with
+eSpeak NG installed. The speech engine is a build-time tool only; the deployed
+app plays the resulting WAVs with the same Web Audio clock as the tabla.
+
 ---
 
 ## Excluded Sources

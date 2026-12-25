@@ -1,0 +1,56 @@
+{
+  "version": 1,
+  "ratios": [
+    {"id":"1/2","label":"Half speed","p":1,"q":2},
+    {"id":"1/1","label":"Thah","p":1,"q":1},
+    {"id":"5/4","label":"Kuad","p":5,"q":4},
+    {"id":"3/2","label":"Aad","p":3,"q":2},
+    {"id":"7/4","label":"Biad","p":7,"q":4},
+    {"id":"2/1","label":"Dugun","p":2,"q":1},
+    {"id":"3/1","label":"Tigun","p":3,"q":1},
+    {"id":"4/1","label":"Chaugun","p":4,"q":1}
+  ],
+  "challenge": ["1/1","2/1","1/1","3/1","4/1","1/2","3/2"],
+  "strokes": {
+    "Dha":{"hi":"धा","sample":"dha"},
+    "Dhin":{"hi":"धिन","sample":"dhin"},
+    "Dhi":{"hi":"धी","sample":"dhin"},
+    "Na":{"hi":"ना","sample":"na"},
+    "Tin":{"hi":"तिन","sample":"tin"},
+    "Ti":{"hi":"ती","sample":"tin"},
+    "Ta":{"hi":"ता","sample":"ta"},
+    "Te":{"hi":"ते","sample":"ta"},
+    "Ge":{"hi":"गे","sample":"ge"},
+    "Ga":{"hi":"गा","sample":"ge"},
+    "Ka":{"hi":"क","sample":"ke"},
+    "Ke":{"hi":"के","sample":"ke"},
+    "Kat":{"hi":"कत","sample":"ke"},
+    "Tun":{"hi":"तुन","sample":"tin"},
+    "Ra":{"hi":"र","sample":"ta"},
+    "Ki":{"hi":"कि","sample":"ke"},
+    "Tak":{"hi":"तक","sample":"ta"},
+    "Din":{"hi":"दिन","sample":"tin"}
+  },
+  "compounds": {
+    "Tirakita":{"hi":"तिरकिट","atoms":["Ti","Ra","Ki","Ta"]},
+    "Dhage":{"hi":"धागे","atoms":["Dha","Ge"]},
+    "Kita":{"hi":"किट","atoms":["Ki","Ta"]},
+    "Tita":{"hi":"तिट","atoms":["Ti","Ta"]},
+    "Gadi":{"hi":"गदि","atoms":["Ga","Dhi"]},
+    "Gina":{"hi":"गिन","atoms":["Ge","Na"]},
+    "Kata":{"hi":"कत","atoms":["Ka","Ta"]}
+  },
+  "taals": [
+    {"id":"dadra","name":"Dadra","hi":"दादरा","vibhag":[3,3],"gestures":["clap","wave"],"bols":["Dha","Dhi","Na","Na","Ti","Na"]},
+    {"id":"keharwa","name":"Keharwa","hi":"कहरवा","vibhag":[4,4],"gestures":["clap","wave"],"bols":["Dha","Ge","Na","Ti","Na","Ka","Dhi","Na"]},
+    {"id":"teentaal","name":"Teentaal","hi":"तीनताल","vibhag":[4,4,4,4],"gestures":["clap","clap","wave","clap"],"bols":["Dha","Dhin","Dhin","Dha","Dha","Dhin","Dhin","Dha","Dha","Tin","Tin","Ta","Ta","Dhin","Dhin","Dha"]},
+    {"id":"jhaptaal","name":"Jhaptaal","hi":"झपताल","vibhag":[2,3,2,3],"gestures":["clap","clap","wave","clap"],"bols":["Dhi","Na","Dhi","Dhi","Na","Ti","Na","Dhi","Dhi","Na"]},
+    {"id":"rupak","name":"Rupak","hi":"रूपक","vibhag":[3,2,2],"gestures":["wave","clap","clap"],"bols":["Tin","Tin","Na","Dhi","Na","Dhi","Na"]},
+    {"id":"ektaal","name":"Ektaal","hi":"एकताल","vibhag":[2,2,2,2,2,2],"gestures":["clap","wave","clap","wave","clap","clap"],"bols":["Dhin","Dhin","Dhage","Tirakita","Tun","Na","Kat","Ta","Dhage","Tirakita","Dhin","Na"]},
+    {"id":"sooltaal","name":"Sooltaal","hi":"सूलताल","vibhag":[2,2,2,2,2],"gestures":["clap","wave","clap","wave","clap"],"bols":["Dha","Dha","Din","Ta","Kita","Dha","Tita","Kata","Gadi","Gina"],"instrument":"pakhawaj"},
+    {"id":"chautaal","name":"Chautaal","hi":"चौताल","vibhag":[2,2,2,2,2,2],"gestures":["clap","wave","clap","wave","clap","clap"],"bols":["Dha","Dha","Din","Ta","Kita","Dha","Din","Ta","Tita","Kata","Gadi","Gina"],"instrument":"pakhawaj"},
+    {"id":"dhamar","name":"Dhamar","hi":"धमार","vibhag":[5,2,3,4],"gestures":["clap","clap","wave","clap"],"bols":["Ka","Dhi","Ta","Dhi","Ta","Dha","-","Ga","Ti","Ta","Ti","Ta","Ta","-"],"instrument":"pakhawaj"},
+    {"id":"deepchandi","name":"Deepchandi","hi":"दीपचंदी","vibhag":[3,4,3,4],"gestures":["clap","clap","wave","clap"],"bols":["Dha","Dhin","-","Dha","Dha","Tin","-","Ta","Tin","-","Dha","Dha","Dhin","-"]},
+    {"id":"tilwada","name":"Tilwada","hi":"तिलवाड़ा","vibhag":[4,4,4,4],"gestures":["clap","clap","wave","clap"],"bols":["Dha","Tirakita","Dhin","Dhin","Dha","Dha","Tin","Tin","Ta","Tirakita","Dhin","Dhin","Dha","Dha","Dhin","Dhin"]}
+  ]
+}
