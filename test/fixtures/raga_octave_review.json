@@ -1,0 +1,12 @@
+{
+  "minimum_semitones": 9,
+  "reviewed": [
+    {"location":"bhupali_tum/alaap/opening/8","from":"Dha","to":"Sa","reason":"Word score explicitly moves to undotted Sa; audio alignment inconclusive."},
+    {"location":"bhupali_tum/alaap/refrain/6","from":"Sa","to":".Sa","reason":"Return to the upper-Sa mukhda pickup."},
+    {"location":"durga_devi/sthayi/line_2/9","from":"Sa","to":".Sa","reason":"Handwritten page 5 shows an explicit upper dot after two middle Sa notes."},
+    {"location":"durga_devi/taans/sthayi_3/31","from":"Sa","to":"Dha","reason":"Page 7 explicitly ends with middle Sa followed by the Dha-upper Sa pair."},
+    {"location":"durga_devi/taans/sthayi_4/9","from":"Sa","to":".Sa","reason":"Page 7 explicitly begins the next pair with upper Sa."},
+    {"location":"durga_devi/taans/sthayi_4/31","from":"Sa","to":"Dha","reason":"Page 7 explicitly ends with middle Sa followed by the Dha-upper Sa pair."},
+    {"location":"RAGA_DURGA_01/madhyalaya/antara/1/8","from":".Sa","to":"Re","reason":"Page 8 has a grouped upper Sa-Dha before undotted Re; the legacy simplified exercise omits the intervening Dha. Rhythm/bol transcription needs separate review."}
+  ]
+}

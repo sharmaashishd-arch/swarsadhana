@@ -53,11 +53,11 @@
         {"id": "sthayi", "label": "Sthayi", "phrases": [
           {"id": "mukhda", "label": "Mukhda", "events": [[".Sa",2,"Tu"],[".Sa",2,"ma"],["Dha",2,"hu"],["Pa",2,"ma"],["Ga",2,"sa"],["Re",2,"na"],["Sa",2,"jee"],["Sa",2,"na"]]},
           {"id": "bolo", "label": "Bolo piyarawa", "events": [["Pa",2,"Bo"],["Ga",2],["Pa",2,"lo"],["Pa",2,"pi"],["Pa",2,"ya"],["Dha",2,"ra"],["Dha",4,"wa"],["Ga",4,"au"],["Ga",2,"ra"],["Re",2,"na"],["Ga",2,"so"],["Pa",2],[".Sa",2,"nai"],["Dha",2]]},
-          {"id": "na_milawat", "label": "Na milawat", "events": [[".Sa",2,"Na"],[".Sa",2,"mi"],[".Sa",4,"la"],[".Sa",2,"va"],[".Re",2,"ta"],["Sa",4,"ho"],[".Sa",2,"hu"],[".Sa",2,"ma"],[".Ga",2,"se"],[".Re",2,"ka"],["Dha",4,"ro"],[".Sa",2,"tu"],[".Sa",2,"ma"]]},
+          {"id": "na_milawat", "label": "Na milawat", "events": [[".Sa",2,"Na"],[".Sa",2,"mi"],[".Sa",4,"la"],[".Sa",2,"va"],[".Re",2,"ta"],[".Sa",4,"ho"],[".Sa",2,"hu"],[".Sa",2,"ma"],[".Ga",2,"se"],[".Re",2,"ka"],["Dha",4,"ro"],[".Sa",2,"tu"],[".Sa",2,"ma"]]},
           {"id": "sthayi_ending", "label": "Sthayi ending", "events": [["Pa",1],["Dha",1],[".Sa",1],[".Sa",1],["Dha",1],["Pa",1],["Pa",1],["Dha",1],[".Sa",1],[".Sa",1],["Dha",1],["Pa",1],["Ga",1],["Re",1],["Sa",2]]}
         ]},
         {"id": "antara", "label": "Antara", "entry_matra": 9, "phrases": [
-          {"id": "kari", "label": "Kari karoo", "events": [["Pa",2,"Ka"],["Ga",2],["Ga",2,"ri"],["Ga",2,"ka"],["Pa",4,"roo"],["Sa",2,"ka"],["Dha",2,"chhoo"]]},
+          {"id": "kari", "label": "Kari karoo", "events": [["Pa",2,"Ka"],["Ga",2],["Ga",2,"ri"],["Ga",2,"ka"],["Pa",4,"roo"],[".Sa",2,"ka"],["Dha",2,"chhoo"]]},
           {"id": "banana", "label": "Banana hee aavata", "events": [[".Sa",2,"Ba"],[".Sa",2,"na"],[".Sa",2,"na"],[".Sa",2,"hee"],[".Sa",2,"aa"],[".Re",2],[".Sa",2,"va"],[".Sa",2,"ta"],[".Sa",4,"ae"],["Dha",4,"so"],[".Sa",4,"dhe"],[".Re",2,"tha"],[".Re",2,"lan"]]},
           {"id": "garava", "label": "Garava tore", "events": [[".Sa",2,"ga"],[".Re",2,"ra"],[".Ga",2,"va"],[".Re",2],[".Sa",2,"to"],[".Re",2],[".Sa",2,"re"],["Dha",2],["Pa",2,"tu"],["Ga",2,"ma"],["Pa",2,"se"],["Dha",2,"kau"],[".Sa",2],["Dha",2,"na"],[".Sa",2,"ka"],[".Sa",2,"re"]]},
           {"id": "antara_ending", "label": "Antara ending", "events": [["Pa",1,"ga"],["Dha",1],[".Sa",1,"ra"],[".Sa",1],["Dha",1,"va"],["Pa",1],["Pa",1],["Dha",1],[".Sa",1,"to"],[".Sa",1],["Dha",1],["Pa",1],["Ga",1,"re"],["Re",1],["Sa",2]]}
@@ -65,10 +65,10 @@
         {"id": "alaap", "label": "Aalap", "entry_matra": 9, "source": {"document": "Raag Bhupali.docx", "page": 4, "status": "partial_pitch_match", "candidate_passages": {"lead_into_antara": 578.2}, "review": "Follows the notated Sthayi Aalap. The candidate matched 17 of 22 note slots in the lead into Antara. The free variations were inconclusive. An isolated dot is interpreted as continuation."}, "phrases": [
           {"id": "mukhda", "label": "Opening refrain", "events": [[".Sa",2,"Tu"],[".Sa",2,"ma"],["Dha",2,"hu"],["Pa",2,"ma"],["Ga",2,"sa"],["Re",2,"na"],["Sa",2,"jee"],["Sa",2,"na"]]},
           {"id": "opening", "label": "Bolo piyarawa into aalap", "events": [["Pa",2,"Bo"],["Ga",2],["Pa",2,"lo"],["Pa",2,"pi"],["Pa",2,"ya"],["Dha",2,"ra"],["Dha",4,"wa"],["Sa",8],["Dha.",4],["Sa",4]]},
-          {"id": "variation_1", "label": "Aalap variation 1", "events": [["Pa.",4],["Dha",4],["Sa",8],["Dha.",4],["Re",4],["Sa",8]]},
-          {"id": "variation_2", "label": "Aalap variation 2", "events": [["Pa.",4],["Dha",4],["Sa",8],["Dha",2],["Sa",2],["Re",2],["Ga",2],["Sa",2],["Re",2],["Ga",4]]},
-          {"id": "refrain", "label": "Return to mukhda", "events": [["Re",4],["Sa",4],["Dha",2],["Re",2],["Sa",4],[".Sa",2,"Tu"],[".Sa",2,"ma"],["Dha",2,"hu"],["Pa",2,"ma"],["Ga",2,"sa"],["Re",2,"na"],["Sa",2,"jee"],["Sa",2,"na"]]},
-          {"id": "lead_into_antara", "label": "Lead into Antara", "events": [["Pa",2,"Bo"],["Ga",2],["Pa",2,"lo"],["Pa",2,"pi"],["Pa",2,"ya"],["Dha",2,"ra"],["Dha",4,"wa"],["Pa",2,"Ka"],["Ga",2],["Ga",2,"ri"],["Ga",2,"ka"],["Pa",4,"roo"],["Sa",2,"ka"],["Dha",2,"chhoo"],[".Sa",2,"Ba"],[".Sa",2,"na"],[".Sa",2,"na"],[".Sa",2,"hee"],[".Sa",2,"aa"],[".Re",2],[".Sa",2,"va"],[".Sa",2,"ta"]]}
+          {"id": "variation_1", "label": "Aalap variation 1", "events": [["Pa.",4],["Dha.",4],["Sa",8],["Dha.",4],["Re",4],["Sa",8]]},
+          {"id": "variation_2", "label": "Aalap variation 2", "events": [["Pa.",4],["Dha.",4],["Sa",8],["Dha.",2],["Sa",2],["Re",2],["Ga",2],["Sa",2],["Re",2],["Ga",4]]},
+          {"id": "refrain", "label": "Return to mukhda", "events": [["Re",4],["Sa",4],["Dha.",2],["Re",2],["Sa",4],[".Sa",2,"Tu"],[".Sa",2,"ma"],["Dha",2,"hu"],["Pa",2,"ma"],["Ga",2,"sa"],["Re",2,"na"],["Sa",2,"jee"],["Sa",2,"na"]]},
+          {"id": "lead_into_antara", "label": "Lead into Antara", "events": [["Pa",2,"Bo"],["Ga",2],["Pa",2,"lo"],["Pa",2,"pi"],["Pa",2,"ya"],["Dha",2,"ra"],["Dha",4,"wa"],["Pa",2,"Ka"],["Ga",2],["Ga",2,"ri"],["Ga",2,"ka"],["Pa",4,"roo"],[".Sa",2,"ka"],["Dha",2,"chhoo"],[".Sa",2,"Ba"],[".Sa",2,"na"],[".Sa",2,"na"],[".Sa",2,"hee"],[".Sa",2,"aa"],[".Re",2],[".Sa",2,"va"],[".Sa",2,"ta"]]}
         ]},
         {"id": "taans", "label": "Taan", "entry_matra": 1, "source": {"document": "Raag Bhupali.docx", "page": 4, "status": "needs_review", "review": "The grouped closing run is isolated here for taan practice. This score has no separate numbered taan section."}, "phrases": [
           {"id": "closing_run", "label": "Closing taan", "events": [["Pa",1],["Dha",1],[".Sa",1],[".Sa",1],["Dha",1],["Pa",1],["Pa",1],["Dha",1],[".Sa",1],[".Sa",1],["Dha",1],["Pa",1],["Ga",1],["Re",1],["Sa",2]]}
@@ -128,13 +128,13 @@
         ]},
         {"id": "antara", "label": "Antara", "entry_matra": 9, "phrases": [
           {"id": "line_1", "label": "Himagana", "events": [["Dha",2,"Hi"],["Ma",2,"ma"],["Pa",2,"na"],["Dha",2,"ga"],[".Sa",4,"ra"],[".Sa",2,"di"],[".Sa",2,"ni"],["Dha",2,"bha"],[".Sa",2,"va"],[".Re",2,"bha"],[".Sa",2,"ya"],["Dha",4,"kan"],["Pa",2,"di"],["Pa",2,"ni"]]},
-          {"id": "line_2", "label": "Sharanagata", "events": [["Dha",2,"Sha"],[".Sa",2,"ra"],[".Re",2,"na"],["Ma",2,"ga"],[".Re",2,"tha"],[".Sa",2,"cha"],[".Sa",2,"tha"],[".Sa",2,"ra"],["Dha",2,"a"],[".Re",2,"bha"],[".Sa",2,"ya"],["Dha",2,"va"],["Dha",2,"ra"],["Pa",4,"da"],["Pa",2,"ni"]]}
+          {"id": "line_2", "label": "Sharanagata", "events": [["Dha",2,"Sha"],[".Sa",2,"ra"],[".Re",2,"na"],[".Ma",2,"ga"],[".Re",2,"tha"],[".Sa",2,"cha"],[".Sa",2,"tha"],[".Sa",2,"ra"],["Dha",2,"a"],[".Re",2,"bha"],[".Sa",2,"ya"],["Dha",2,"va"],["Dha",2,"ra"],["Pa",4,"da"],["Pa",2,"ni"]]}
         ]},
         {"id": "alaap", "label": "Aalap", "entry_matra": 9, "source": {"document": "Raag Durga_260830_080806.pdf", "page": 6, "status": "partial_pitch_match", "candidate_passages": {"antara_2": 933.5}, "review": "The candidate matched 10 of 15 note slots in Antara Aalap 2. The final written line has 15 matras as transcribed."}, "phrases": [
           {"id": "sthayi_1", "label": "Sthayi 1", "events": [["Sa",8],["Dha.",4],["Sa",4],["Ma",4],["Re",4],["Sa",8],["Ma",4],["Re",4],["Pa",4],["Ma",4],["Dha",4],["Pa",4],["Ma",2],["Re",2],["Sa",4]]},
           {"id": "sthayi_2", "label": "Sthayi 2", "events": [["Re",2],["Ma",2],["Pa",2],["Dha",2],["Ma",2],["Pa",2],["Dha",4],["Pa",8],["Ma",2],["Re",2],["Sa",4],["Ma",2],["Pa",2],["Dha",2],[".Sa",2],["Pa",2],["Dha",2],[".Sa",4],["Dha",4],["Pa",4],["Ma",2],["Re",2],["Sa",4]]},
           {"id": "antara_1", "label": "Antara 1", "events": [["Ma",4],["Pa",4],["Dha",4],[".Sa",4],["Pa",4],["Dha",4],[".Sa",8],["Dha",4],[".Sa",4],[".Re",4],[".Sa",4],["Dha",4],["Ma",4],["Pa",2],["Dha",2],[".Sa",4]]},
-          {"id": "antara_2", "label": "Antara 2", "events": [["Dha",4],[".Sa",4],[".Re",4],["Ma",4],[".Re",8],[".Sa",8],["Dha",4],[".Sa",4],[".Re",4],[".Sa",2],["Dha",4],["Ma",4],["Pa",2],["Dha",2],[".Sa",4]]}
+          {"id": "antara_2", "label": "Antara 2", "events": [["Dha",4],[".Sa",4],[".Re",4],[".Ma",4],[".Re",8],[".Sa",8],["Dha",4],[".Sa",4],[".Re",4],[".Sa",2],["Dha",4],["Ma",4],["Pa",2],["Dha",2],[".Sa",4]]}
         ]},
         {"id": "taans", "label": "Taans", "entry_matra": 1, "source": {"document": "Raag Durga_260830_080806.pdf", "page": 7, "status": "needs_review", "review": "Grouped notes follow the page. Practice entry is provisional because the page does not mark an entry matra. Recording pitch matches were inconclusive."}, "phrases": [
           {"id": "sthayi_1", "label": "Sthayi 1", "events": [["Sa",1],["Re",1],["Ma",1],["Pa",1],["Dha",1],[".Sa",1],["Dha",1],["Pa",1],["Ma",1],["Pa",1],["Dha",1],["Pa",1],["Ma",1],["Ma",1],["Re",1],["Sa",1],["Sa",1],["Re",1],["Ma",1],["Pa",1],["Re",1],["Ma",1],["Pa",1],["Dha",1],["Ma",1],["Pa",1],["Dha",1],["Pa",1],["Ma",1],["Ma",1],["Re",1],["Sa",1]]},
@@ -143,8 +143,8 @@
           {"id": "sthayi_4", "label": "Sthayi 4", "events": [["Ma",1],["Re",1],["Ma",1],["Re",1],["Ma",1],["Ma",1],["Re",1],["Sa",1],[".Sa",1],["Dha",1],[".Sa",1],["Dha",1],[".Sa",1],[".Sa",1],["Dha",1],["Pa",1],["Ma",1],["Pa",1],["Dha",1],[".Sa",1],["Dha",1],["Pa",1],["Ma",1],["Pa",1],["Dha",1],["Pa",1],["Ma",1],["Ma",1],["Re",1],["Sa",1],["Dha",1],[".Sa",1]]},
           {"id": "antara_1", "label": "Antara 1", "events": [[".Sa",1],[".Sa",1],["Dha",1],["Pa",1],["Ma",1],["Ma",1],["Re",1],["Sa",1],["Re",1],["Ma",1],["Pa",1],["Dha",1],["Ma",1],["Pa",1],["Dha",1],[".Sa",1]]},
           {"id": "antara_2", "label": "Antara 2", "events": [["Dha",1],[".Sa",1],[".Re",1],[".Sa",1],["Dha",1],[".Sa",1],["Dha",1],["Pa",1],["Ma",1],["Pa",1],["Dha",1],[".Sa",1],["Pa",1],["Dha",1],[".Sa",2]]},
-          {"id": "antara_3", "label": "Antara 3", "events": [["Ma",1],["Pa",1],["Dha",1],[".Sa",1],[".Re",1],["Ma",1],[".Re",1],[".Sa",1],["Dha",1],["Pa",1],["Ma",1],["Pa",1],["Dha",1],[".Sa",3]]},
-          {"id": "sampoorna", "label": "Sampoorna", "events": [["Sa",1],["Re",1],["Ma",1],["Pa",1],["Dha",1],["Pa",1],["Ma",1],["Pa",1],["Dha",1],[".Sa",1],[".Re",1],[".Sa",1],["Dha",1],[".Sa",1],[".Re",1],["Ma",1],[".Re",1],[".Sa",1],["Dha",1],[".Sa",1],[".Re",1],[".Sa",1],["Dha",1],[".Sa",1],["Dha",1],["Pa",1],["Ma",1],["Pa",1],["Dha",1],[".Sa",3]]}
+          {"id": "antara_3", "label": "Antara 3", "events": [["Ma",1],["Pa",1],["Dha",1],[".Sa",1],[".Re",1],[".Ma",1],[".Re",1],[".Sa",1],["Dha",1],["Pa",1],["Ma",1],["Pa",1],["Dha",1],[".Sa",3]]},
+          {"id": "sampoorna", "label": "Sampoorna", "events": [["Sa",1],["Re",1],["Ma",1],["Pa",1],["Dha",1],["Pa",1],["Ma",1],["Pa",1],["Dha",1],[".Sa",1],[".Re",1],[".Sa",1],["Dha",1],[".Sa",1],[".Re",1],[".Ma",1],[".Re",1],[".Sa",1],["Dha",1],[".Sa",1],[".Re",1],[".Sa",1],["Dha",1],[".Sa",1],["Dha",1],["Pa",1],["Ma",1],["Pa",1],["Dha",1],[".Sa",3]]}
         ]}
       ]}
     },

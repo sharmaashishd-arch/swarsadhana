@@ -3531,8 +3531,8 @@
           "label": "Pakad",
           "label_hindi": "पकड़",
           "phrases": [
-            ["Ni", "Re", "Ga", "-", "Re", "Ga", "ma", "Ga"],
-            ["Pa", "ma", "Ga", "Re", "Ni", "Re", "Sa", "-"]
+            ["Ni.", "Re", "Ga", "-", "Re", "Ga", "ma", "Ga"],
+            ["Pa", "ma", "Ga", "Re", "Ni.", "Re", "Sa", "-"]
           ]
         },
         {
@@ -3554,7 +3554,7 @@
               "label": "Sthayi",
               "label_hindi": "स्थायी",
               "phrases": [
-                ["Ni", "Re", "Ga", "ma", "Ga", "Re", "Sa", "-"],
+                ["Ni.", "Re", "Ga", "ma", "Ga", "Re", "Sa", "-"],
                 ["Re", "Ga", "ma", "Pa", "Dha", "Ni", ".Sa", "-"]
               ]
             },
@@ -3564,7 +3564,7 @@
               "label_hindi": "अंतरा",
               "phrases": [
                 [".Sa", "Ni", "Dha", "Pa", "ma", "Ga", "Re", "Sa"],
-                ["Pa", "ma", "Ga", "Re", "Ni", "Re", "Sa", "-"]
+                ["Pa", "ma", "Ga", "Re", "Ni.", "Re", "Sa", "-"]
               ]
             },
             {
@@ -3572,7 +3572,7 @@
               "label": "Aalap",
               "label_hindi": "आलाप",
               "phrases": [
-                ["Ni", "Re", "Ga", "-", "Ga", "ma", "Pa", "-"],
+                ["Ni.", "Re", "Ga", "-", "Ga", "ma", "Pa", "-"],
                 ["Dha", "Ni", ".Sa", "-", ".Sa", "Ni", "Dha", "Pa"]
               ]
             }
@@ -3690,7 +3690,7 @@
               "label": "Sthayi",
               "label_hindi": "स्थायी",
               "phrases": [
-                [".Sa", "Sa", "Dha", "Pa", "Ga", "Re", "Sa", "Re"],
+                [".Sa", ".Sa", "Dha", "Pa", "Ga", "Re", "Sa", "Re"],
                 ["Ga", "Ga", "Ga", "Re", "Ga", "Pa", "Dha", "Pa"],
                 ["Ga", "Ga", "Ga", "Re", "Ga", "Pa", "Dha", "Pa"],
                 ["Ga", "Ga", "Ga", "Pa", "Ga", "Re", "Sa", "Sa"]
@@ -3721,9 +3721,9 @@
               "label": "Sthayi",
               "label_hindi": "स्थायी",
               "phrases": [
-                ["Sa", "Dha", "Sa", "Dha", "Pa", "Pa", "Ga", "Dha", "Pa", "Ga", "Re", "Sa"],
-                ["Sa", "Dha", "Sa", "Re", "Ga", "Ga", "Dha", "Pa", "Ga", "Re", "Sa", "Sa"],
-                [".Sa", ".Sa", ".Re", ".Sa", "Dha", "Pa", "Dha", "Sa", "Dha", "Pa", "Ga", "Sa"]
+                [".Sa", "Dha", ".Sa", "Dha", "Pa", "Pa", "Ga", "Dha", "Pa", "Ga", "Re", "Sa"],
+                ["Sa", "Dha.", "Sa", "Re", "Ga", "Ga", "Dha", "Pa", "Ga", "Re", "Sa", "Sa"],
+                [".Sa", ".Sa", ".Re", ".Sa", "Dha", "Pa", "Dha", ".Sa", "Dha", "Pa", "Ga", "Sa"]
               ],
               "lyrics": [
                 ["मधु", "र", "रा", "-", "ग", "भू", "-", "प", "ग", "व", "थ", ""],
@@ -3738,8 +3738,8 @@
               "phrases": [
                 ["Pa", "Ga", "Pa", "Pa", ".Sa", "Dha", ".Sa", "-", ".Sa", "Dha", ".Re", ".Sa"],
                 [".Sa", "Dha", ".Sa", ".Sa", ".Re", ".Re", ".Sa", ".Ga", ".Re", ".Sa", "Dha", "Pa"],
-                [".Sa", ".Sa", ".Ga", ".Re", ".Sa", ".Sa", ".Sa", "Re", ".Sa", ".Sa", "Dha", "Pa"],
-                [".Sa", ".Sa", ".Re", ".Sa", "Dha", "Pa", "Dha", "Sa", "Dha", "Pa", "Ga", "Sa"]
+                [".Sa", ".Sa", ".Ga", ".Re", ".Sa", ".Sa", ".Sa", ".Re", ".Sa", ".Sa", "Dha", "Pa"],
+                [".Sa", ".Sa", ".Re", ".Sa", "Dha", "Pa", "Dha", ".Sa", "Dha", "Pa", "Ga", "Sa"]
               ],
               "lyrics": [
                 ["वा", "-", "थी", "-", "ग", "-", "ध", "-", "र", "क", "ह", "थ"],
@@ -3761,10 +3761,10 @@
               "label": "Sthayi",
               "label_hindi": "स्थायी",
               "phrases": [
-                ["Dha", "Sa", "Dha", "Pa", "Ga", "Re", "Sa", "Re"],
+                ["Dha", ".Sa", "Dha", "Pa", "Ga", "Re", "Sa", "Re"],
                 ["Sa", "Dha.", "Sa", "Re", "Ga", "Re", "Ga", "-"],
-                ["Ga", "Ga", "Ga", "Re", "Ga", "Pa", "Dha", "Sa"],
-                ["Pa", "Dha", ".Sa", "Sa", "Sa", "Sa", "Dha", "Pa"]
+                ["Ga", "Ga", "Ga", "Re", "Ga", "Pa", "Dha", ".Sa"],
+                ["Pa", "Dha", ".Sa", ".Sa", ".Sa", ".Sa", "Dha", "Pa"]
               ],
               "lyrics": [
                 ["ई", "थ", "न", "जो", "ब", "न", "प", "र"],
@@ -3778,11 +3778,11 @@
               "label": "Antara",
               "label_hindi": "अंतरा",
               "phrases": [
-                ["Ga", "-", "Ga", "Re", "Ga", "Pa", "Sa", "Dha"],
+                ["Ga", "-", "Ga", "Re", "Ga", "Pa", ".Sa", "Dha"],
                 [".Sa", ".Sa", ".Sa", "-", "Dha", ".Re", ".Sa", "-"],
                 [".Sa", "-", "Dha", "-", ".Sa", ".Sa", ".Re", ".Re"],
                 [".Sa", ".Re", ".Ga", ".Re", ".Sa", "-", "Dha", "Pa"],
-                ["Pa", "Ga", "Re", "Ga", "Pa", "Dha", "Sa", "Sa"]
+                ["Pa", "Ga", "Re", "Ga", "Pa", "Dha", ".Sa", ".Sa"]
               ],
               "lyrics": [
                 ["जो", "-", "को", "यी", "अ", "-", "वी", "-"],
@@ -3808,10 +3808,10 @@
                 [".Sa", ".Sa", "Dha", "Pa", "Ga", "Re", "Sa", "-"],
                 ["Ga", "Ga", "Re", "Sa", "Re", "Ga", "Pa", "Dha"],
                 [".Sa", ".Sa", "Dha", "Pa", "Ga", "Re", "Sa", "-"],
-                ["Sa", "Re", "Ga", "Pa", "Dha", ".Sa", "Re", "Sa"],
+                ["Sa", "Re", "Ga", "Pa", "Dha", ".Sa", ".Re", ".Sa"],
                 ["Dha", ".Sa", "Dha", "Pa", "Ga", "Re", "Sa", "-"],
-                ["Sa", "Re", "Ga", "Pa", "Dha", ".Sa", "Re", "Ga"],
-                ["Re", "Sa", "Dha", "Pa", "Ga", "Re", "Sa", "-"]
+                ["Sa", "Re", "Ga", "Pa", "Dha", ".Sa", ".Re", ".Ga"],
+                [".Re", ".Sa", "Dha", "Pa", "Ga", "Re", "Sa", "-"]
               ]
             },
             {
@@ -3820,7 +3820,7 @@
               "label_hindi": "अंतरा तानें",
               "phrases": [
                 [".Sa", ".Sa", "Dha", "Pa", "Ga", "Re", "Sa", "Ga"],
-                ["Pa", "Dha", "Sa", "Pa", "Dha", ".Sa", "-", "-"],
+                ["Pa", "Dha", ".Sa", "Pa", "Dha", ".Sa", "-", "-"],
                 ["Dha", ".Sa", ".Re", ".Sa", "Dha", "Pa", "Ga", "Pa"],
                 ["Dha", ".Sa", "Pa", "Dha", ".Sa", "-", "-", "-"],
                 ["Dha", ".Sa", ".Re", ".Ga", ".Re", ".Sa", "Dha", "Pa"],
@@ -3966,7 +3966,7 @@
               "label_hindi": "अंतरा",
               "phrases": [
                 ["Ma", "Ma", "Pa", "Dha", ".Sa", "-", ".Sa", "-"],
-                ["Dha", ".Sa", ".Re", "Ma", ".Re", ".Re", ".Sa", ".Sa"],
+                ["Dha", ".Sa", ".Re", ".Ma", ".Re", ".Re", ".Sa", ".Sa"],
                 ["Dha", ".Sa", ".Re", ".Sa", "Dha", "Dha", "Pa", "-"],
                 ["Ma", "Pa", "Dha", "Pa", "Ma", "Ma", "Re", "Sa"]
               ]
@@ -4044,7 +4044,7 @@
               "phrases": [
                 ["Dha", "Ma", "Pa", "Dha", ".Sa", "-", ".Sa", ".Sa"],
                 ["Dha", ".Sa", ".Re", ".Sa", "Dha", "-", "Pa", "Pa"],
-                ["Dha", ".Sa", ".Re", "Ma", ".Re", ".Sa", ".Sa", ".Sa"],
+                ["Dha", ".Sa", ".Re", ".Ma", ".Re", ".Sa", ".Sa", ".Sa"],
                 ["Dha", ".Re", ".Sa", "Dha", "Dha", "Pa", "-", "Pa"]
               ],
               "lyrics": [
@@ -4085,7 +4085,7 @@
                 ["Re", "Ma", "Pa", "Dha", "Ma", "Pa", "Dha", ".Sa"],
                 ["Dha", ".Sa", ".Re", ".Sa", "Dha", "Pa", "Ma", "Pa"],
                 ["Dha", ".Sa", "Pa", "Dha", ".Sa", "-", "-", "-"],
-                ["Ma", "Pa", "Dha", ".Sa", ".Re", "Ma", ".Re", ".Sa"],
+                ["Ma", "Pa", "Dha", ".Sa", ".Re", ".Ma", ".Re", ".Sa"],
                 ["Dha", "Pa", "Ma", "Pa", "Dha", ".Sa", "-", "-"]
               ]
             },
@@ -4095,7 +4095,7 @@
               "label_hindi": "संपूर्ण तान",
               "phrases": [
                 ["Sa", "Re", "Ma", "Pa", "Dha", "Pa", "Ma", "Pa"],
-                ["Dha", ".Sa", ".Re", ".Sa", "Dha", ".Sa", ".Re", "Ma"],
+                ["Dha", ".Sa", ".Re", ".Sa", "Dha", ".Sa", ".Re", ".Ma"],
                 [".Re", ".Sa", "Dha", ".Sa", ".Re", ".Sa", "Dha", ".Sa"],
                 ["Dha", "Pa", "Ma", "Pa", "Dha", ".Sa", "-", "-"]
               ]
@@ -4202,7 +4202,7 @@
           "label": "Pakad",
           "label_hindi": "पकड़",
           "phrases": [
-            ["Sa", "Re", "ga", "Re", "Sa", "-", "ni", "Sa"],
+            ["Sa", "Re", "ga", "Re", "Sa", "-", "ni.", "Sa"],
             ["Re", "ga", "Ma", "Pa", "Ma", "ga", "Re", "Sa"]
           ]
         },
@@ -4226,7 +4226,7 @@
               "label_hindi": "स्थायी",
               "phrases": [
                 ["Sa", "Re", "ga", "Ma", "Pa", "Ma", "ga", "Re"],
-                ["Sa", "-", "ni", "Sa", "Re", "ga", "Ma", "Pa"]
+                ["Sa", "-", "ni.", "Sa", "Re", "ga", "Ma", "Pa"]
               ]
             },
             {
